@@ -1,0 +1,36 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Navbar from "./assets/components/Navbar";
+import Footer from "./assets/components/Footer";
+
+import Home from "./website/Home";
+import About from "./website/AboutUs";
+import Services from "./website/Services";
+import Team from "./website/OurTeam";
+import Careers from "./website/Careers";
+import Blog from "./website/Blog";
+import Contact from "./website/ContactUs";
+
+import "./App.css";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/team" element={<Team />} />
+        <Route path="/careers" element={<Careers />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+
+      <Footer />
+    </BrowserRouter>
+  );
+}
+
+export default App;
