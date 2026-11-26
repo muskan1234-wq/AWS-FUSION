@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -10,8 +9,6 @@ import {
   Button,
   Paper,
   Stack,
-   
-
 } from "@mui/material";
 
 import {
@@ -27,7 +24,7 @@ import {
   FaLaptopCode,
   FaHeadset,
   FaCertificate,
-   FaLinux,
+  FaLinux,
 } from "react-icons/fa";
 
 import { FiPlus, FiMinus } from "react-icons/fi";
@@ -141,14 +138,6 @@ const Home = () => {
     },
   ];
 
-  // STATISTICS
-
-  const stats = [
-    { number: "40+", label: "Students Trained" },
-    { number: "50+", label: "AWS Projects" },
-    { number: "98%", label: "Success Rate" },
-  ];
-
   // FAQ DATA
 
   const faqs = [
@@ -201,7 +190,7 @@ const Home = () => {
   // REUSABLE SECTION HEADING
 
   const SectionHeading = ({ label, title, description }) => (
-    <Box textAlign="center" mb={{ xs: 5, md: 7 }}>
+    <Box textAlign="center" mb={{ xs: 4, md: 7 }}>
       <Typography
         sx={{
           color: "#2563eb",
@@ -219,7 +208,7 @@ const Home = () => {
         sx={{
           fontWeight: 800,
           color: "#111827",
-          fontSize: { xs: 28, sm: 34, md: 42 },
+          fontSize: { xs: 26, sm: 34, md: 42 },
           mb: 2,
         }}
       >
@@ -234,6 +223,7 @@ const Home = () => {
             maxWidth: 650,
             mx: "auto",
             lineHeight: 1.8,
+            px: { xs: 1, md: 0 },
           }}
         >
           {description}
@@ -245,293 +235,323 @@ const Home = () => {
   return (
     <Box
       sx={{
-        overflow: "hidden",
+        overflowX: "clip",
         width: "100%",
         backgroundColor: "#ffffff",
       }}
     >
-     
 
-     
-{/* HERO SECTION */}
+      {/* ======================================
+                    HERO SECTION
+      ====================================== */}
 
-<Box
+      <Box
+        sx={{
+          minHeight: { xs: "auto", sm: "auto", md: "100vh" },
+          position: "relative",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background:
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+          color: "#ffffff",
+          textAlign: "center",
+          pt: { xs: 11, sm: 12, md: 10 },
+          pb: { xs: 5, sm: 6, md: 5 },
+        }}
+      >
+
+        {/* FLOATING CLOUDS */}
+
+        {[
+          { top: "20%", left: "5%", size: 35 },
+          { top: "45%", left: "25%", size: 28 },
+          { top: "70%", left: "15%", size: 38 },
+          { top: "25%", right: "10%", size: 30 },
+          { top: "55%", right: "25%", size: 35 },
+          { bottom: "10%", right: "8%", size: 40 },
+          { bottom: "25%", left: "45%", size: 28 },
+          { top: "75%", right: "45%", size: 32 },
+        ].map((cloud, index) => (
+          <motion.div
+            key={index}
+            style={{
+              position: "absolute",
+              ...cloud,
+              color: "#93c5fd",
+              opacity: 0.22,
+              pointerEvents: "none",
+            }}
+            animate={{
+              x: [0, 25, 0],
+              y: [0, -12, 0],
+            }}
+            transition={{
+              duration: 5 + index,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <FaCloud size={cloud.size} />
+          </motion.div>
+        ))}
+
+        <Container
+          maxWidth="xl"
+          sx={{
+            position: "relative",
+            zIndex: 2,
+            px: { xs: 2, sm: 3, md: 3 },
+          }}
+        >
+
+          {/* AWS AND LINUX ICONS */}
+
+          <motion.div
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+          >
+            <Stack
+  direction="row"
+  spacing={3}
+  justifyContent="center"
+  alignItems="center"
   sx={{
-    minHeight: "100vh",
-    position: "relative",
-    overflow: "hidden",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    background:
-      "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
-    color: "#ffffff",
-    textAlign: "center",
-    pt: { xs: 12, md: 10 },
-    pb: { xs: 7, md: 5 },
+    mb: { xs: 2.5, sm: 3, md: 5 },
+    width: "100%",
+    flexWrap: "wrap",
   }}
 >
-  {/* Floating Clouds */}
-
-  {[ 
-    { top: "20%", left: "5%", size: 35 },
-    { top: "45%", left: "25%", size: 28 },
-    { top: "70%", left: "15%", size: 38 },
-    { top: "25%", right: "10%", size: 30 },
-    { top: "55%", right: "25%", size: 35 },
-    { bottom: "10%", right: "8%", size: 40 },
-    { bottom: "25%", left: "45%", size: 28 },
-    { top: "75%", right: "45%", size: 32 },
-  ].map((cloud, index) => (
-    <motion.div
-      key={index}
-      style={{
-        position: "absolute",
-        ...cloud,
-        color: "#93c5fd",
-        opacity: 0.22,
-      }}
-      animate={{
-        x: [0, 25, 0],
-        y: [0, -12, 0],
-      }}
-      transition={{
-        duration: 5 + index,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-    >
-      <FaCloud size={cloud.size} />
-    </motion.div>
-  ))}
-
-  <Container
-    maxWidth="xl"
-    sx={{
-      position: "relative",
-      zIndex: 2,
-    }}
-  >
-    {/* AWS AND LINUX ICONS */}
-
-    <motion.div
-      initial={{ opacity: 0, y: -30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1 }}
-    >
-      <Stack
-        direction="row"
-        spacing={{ xs: 3, md: 5 }}
-        justifyContent="center"
-        alignItems="center"
-        sx={{ mb: { xs: 4, md: 5 } }}
-      >
-        <FaAws
-          style={{
-            fontSize: "clamp(55px, 6vw, 85px)",
-            color: "#ffffff",
-          }}
-        />
-
-        <FaLinux
-          style={{
-            fontSize: "clamp(55px, 6vw, 85px)",
-            color: "#ffffff",
-          }}
-        />
-
-        <FaCloud
-          style={{
-            fontSize: "clamp(55px, 6vw, 85px)",
-            color: "#dbeafe",
-          }}
-        />
-      </Stack>
-    </motion.div>
-
-    {/* MAIN HEADING */}
-
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1 }}
-    >
-      <Typography
-        component="h1"
-        sx={{
-          fontSize: {
-            xs: "clamp(36px, 8vw, 48px)",
-            sm: "clamp(48px, 7vw, 75px)",
-            md: "clamp(65px, 6vw, 105px)",
-            lg: "clamp(75px, 5.5vw, 108px)",
-          },
-          fontWeight: 800,
-          lineHeight: 1.15,
-          letterSpacing: { xs: -1, md: -2 },
-          mb: 3,
-          whiteSpace: { xs: "normal", lg: "nowrap" },
-        }}
-      >
-        Empowering Your{" "}
-        <Box
-          component="span"
-          sx={{
-            background:
-              "linear-gradient(90deg, #facc15, #fb923c)",
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
-        >
-          Cloud Journey
-        </Box>
-      </Typography>
-    </motion.div>
-
-    {/* SUBTITLE */}
-
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.4, duration: 1 }}
-    >
-      <Typography
-        sx={{
-          fontSize: {
-            xs: 17,
-            sm: 22,
-            md: 34,
-          },
-          color: "#dbeafe",
-          fontWeight: 400,
-          mb: 5,
-        }}
-      >
-        Learn and Scale with Industry Experts in AWS & Linux
-      </Typography>
-    </motion.div>
-
-    {/* BUTTONS */}
-
-    <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.6, duration: 0.8 }}
-    >
-      <Stack
-        direction={{ xs: "column", sm: "row" }}
-        spacing={2.5}
-        justifyContent="center"
-        alignItems="center"
-        sx={{ mb: { xs: 7, md: 10 } }}
-      >
-        <Button
-          variant="contained"
-          endIcon={<FaArrowRight />}
-          onClick={() => navigate("/contact")}
-          sx={{
-            background:
-              "linear-gradient(110deg, #f97316, #ef4444)",
-            color: "#ffffff",
-            px: { xs: 4, md: 5 },
-            py: 2,
-            borderRadius: 10,
-            fontSize: { xs: 17, md: 24 },
-            fontWeight: 700,
-            textTransform: "none",
-            minWidth: { xs: 220, sm: 265 },
-            boxShadow: "0 10px 30px rgba(249,115,22,0.25)",
-            "&:hover": {
-              background:
-                "linear-gradient(110deg, #ea580c, #dc2626)",
-              transform: "translateY(-4px)",
-            },
-          }}
-        >
-          Contact Us
-        </Button>
-
-        <Button
-          variant="outlined"
-          endIcon={<FaArrowRight />}
-          onClick={() => navigate("/services")}
-          sx={{
-            color: "#ffffff",
-            border: "1px solid rgba(255,255,255,0.3)",
-            background: "rgba(255,255,255,0.10)",
-            backdropFilter: "blur(10px)",
-            px: { xs: 4, md: 5 },
-            py: 2,
-            borderRadius: 10,
-            fontSize: { xs: 17, md: 24 },
-            fontWeight: 700,
-            textTransform: "none",
-            minWidth: { xs: 220, sm: 265 },
-            "&:hover": {
-              background: "rgba(255,255,255,0.2)",
-              borderColor: "#ffffff",
-            },
-          }}
-        >
-          Explore Services
-        </Button>
-      </Stack>
-    </motion.div>
-
-    {/* STATISTICS */}
-
-    <Grid container spacing={{ xs: 3, md: 2 }}>
-      {[
-        { number: "40+", label: "Students Trained" },
-        { number: "50+", label: "AWS Projects" },
-        { number: "98%", label: "Success Rate" },
-      ].map((stat, index) => (
-        <Grid size={{ xs: 12, sm: 4 }} key={stat.label}>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.2 }}
-          >
-            <Box>
-              <Typography
-                sx={{
-                  fontSize: {
-                    xs: 42,
-                    md: 65,
-                  },
-                  fontWeight: 800,
-                  mb: 1,
+              <FaAws
+                style={{
+                  fontSize: "clamp(42px, 6vw, 85px)",
+                  color: "#ffffff",
                 }}
-              >
-                {stat.number}
-              </Typography>
+              />
 
-              <Typography
-                sx={{
-                  fontSize: {
-                    xs: 17,
-                    md: 25,
-                  },
-                  color: "#bfdbfe",
+              <FaLinux
+                style={{
+                  fontSize: "clamp(42px, 6vw, 85px)",
+                  color: "#ffffff",
                 }}
-              >
-                {stat.label}
-              </Typography>
-            </Box>
+              />
+
+              <FaCloud
+                style={{
+                  fontSize: "clamp(42px, 6vw, 85px)",
+                  color: "#dbeafe",
+                }}
+              />
+            </Stack>
           </motion.div>
-        </Grid>
-      ))}
-    </Grid>
 
-  </Container>
-</Box>
+          {/* MAIN HEADING */}
+
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+          >
+            <Typography
+              component="h1"
+              sx={{
+                fontSize: {
+                  xs: "clamp(32px, 8vw, 42px)",
+                  sm: "clamp(48px, 7vw, 75px)",
+                  md: "clamp(65px, 6vw, 105px)",
+                  lg: "clamp(75px, 5.5vw, 108px)",
+                },
+                fontWeight: 800,
+                lineHeight: { xs: 1.2, md: 1.15 },
+                letterSpacing: { xs: -0.7, md: -2 },
+                mb: { xs: 2, md: 3 },
+                whiteSpace: { xs: "normal", lg: "nowrap" },
+                overflowWrap: "break-word",
+              }}
+            >
+              Empowering Your{" "}
+              <Box
+                component="span"
+                sx={{
+                  background:
+                    "linear-gradient(90deg, #facc15, #fb923c)",
+                  backgroundClip: "text",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                Cloud Journey
+              </Box>
+            </Typography>
+          </motion.div>
+
+          {/* SUBTITLE */}
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 1 }}
+          >
+            <Typography
+              sx={{
+                fontSize: {
+                  xs: 14,
+                  sm: 22,
+                  md: 34,
+                },
+                color: "#dbeafe",
+                fontWeight: 400,
+                mb: { xs: 3, md: 5 },
+                lineHeight: 1.6,
+                px: { xs: 1, md: 0 },
+              }}
+            >
+              Learn and Scale with Industry Experts in AWS & Linux
+            </Typography>
+          </motion.div>
+
+          {/* BUTTONS */}
+
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+          >
+
+
+
+            <Stack
+  direction="row"
+  spacing={2}
+  justifyContent="center"
+  alignItems="center"
+  sx={{
+    mb: { xs: 4, sm: 5, md: 10 },
+    width: "100%",
+    mx: "auto",
+  }}
+>
+              
+<Button
+  variant="contained"
+  endIcon={<FaArrowRight />}
+  onClick={() => navigate("/contact")}
+  sx={{
+    background: "linear-gradient(110deg, #f97316, #ef4444)",
+    color: "#ffffff",
+    px: { xs: 2, md: 3 },
+    py: { xs: 0.8, md: 1.2 },
+    borderRadius: 2,
+    fontSize: { xs: 13, md: 16 },
+    fontWeight: 700,
+    textTransform: "none",
+    width: "auto",
+    minWidth: { xs: 130, sm: 190 },
+    boxShadow: "0 10px 30px rgba(249,115,22,0.25)",
+    "&:hover": {
+      background: "linear-gradient(110deg, #ea580c, #dc2626)",
+      transform: "translateY(-4px)",
+    },
+  }}
+>
+  Contact Us
+</Button>
+
+<Button
+  variant="outlined"
+  endIcon={<FaArrowRight />}
+  onClick={() => navigate("/services")}
+  sx={{
+    color: "#ffffff",
+    border: "1px solid rgba(255,255,255,0.3)",
+    background: "rgba(255,255,255,0.10)",
+    backdropFilter: "blur(10px)",
+    px: { xs: 2, md: 3 },
+    py: { xs: 0.8, md: 1.2 },
+    borderRadius: 2,
+    fontSize: { xs: 13, md: 16 },
+    fontWeight: 700,
+    textTransform: "none",
+    width: "auto",
+    minWidth: { xs: 130, sm: 190 },
+    "&:hover": {
+      background: "rgba(255,255,255,0.2)",
+      borderColor: "#ffffff",
+    },
+  }}
+>
+  Explore Services
+</Button>
+
+            </Stack>
+
+
+            
+          </motion.div>
+
+          {/* STATISTICS */}
+
+         
+<Grid container spacing={{ xs: 1, sm: 2, md: 2 }}>
+  {[
+    { number: "40+", label: "Students Trained" },
+    { number: "50+", label: "AWS Projects" },
+    { number: "98%", label: "Success Rate" },
+  ].map((stat, index) => (
+    <Grid size={{ xs: 4, sm: 4 }} key={stat.label}>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.2 }}
+      >
+        <Box sx={{ textAlign: "center", px: { xs: 0.2, sm: 1 } }}>
+          <Typography
+            sx={{
+              fontSize: {
+                xs: 20,
+                sm: 32,
+                md: 65,
+              },
+              fontWeight: 800,
+              mb: 0.5,
+              lineHeight: 1.2,
+            }}
+          >
+            {stat.number}
+          </Typography>
+
+          <Typography
+            sx={{
+              fontSize: {
+                xs: 9,
+                sm: 13,
+                md: 25,
+              },
+              color: "#bfdbfe",
+              lineHeight: 1.3,
+              whiteSpace: "normal",
+            }}
+          >
+            {stat.label}
+          </Typography>
+        </Box>
+      </motion.div>
+    </Grid>
+  ))}
+</Grid>
+
+
+        </Container>
+      </Box>
 
       {/* ======================================
                     ABOUT SECTION
       ====================================== */}
 
-      <Container maxWidth="lg" sx={{ py: { xs: 7, md: 11 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 11 } }}>
         <Grid container spacing={{ xs: 4, md: 7 }} alignItems="center">
 
           <Grid size={{ xs: 12, md: 5 }}>
@@ -542,18 +562,20 @@ const Home = () => {
               transition={{ duration: 0.7 }}
             >
               <Box
-                sx={{
-                  background:
-                    "linear-gradient(135deg, #dbeafe, #ede9fe)",
-                  borderRadius: 5,
-                  minHeight: { xs: 240, md: 370 },
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
+  sx={{
+    background: "linear-gradient(135deg, #dbeafe, #ede9fe)",
+    borderRadius: 5,
+    minHeight: { xs: 150, sm: 230, md: 370 },
+    width: { xs: "85%", sm: "100%", md: "100%" },
+    maxWidth: { xs: 280, sm: "100%", md: "100%" },
+    mx: "auto",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    overflow: "hidden",
+  }}
+>
                 <motion.div
                   animate={{ y: [0, -15, 0] }}
                   transition={{ duration: 4, repeat: Infinity }}
@@ -587,7 +609,7 @@ const Home = () => {
                 fontWeight: 800,
                 color: "#111827",
                 mb: 3,
-                fontSize: { xs: 29, md: 42 },
+                fontSize: { xs: 27, sm: 34, md: 42 },
                 lineHeight: 1.3,
               }}
             >
@@ -598,7 +620,7 @@ const Home = () => {
               sx={{
                 color: "#64748b",
                 lineHeight: 1.9,
-                fontSize: 16,
+                fontSize: { xs: 14, md: 16 },
                 mb: 3,
               }}
             >
@@ -618,10 +640,14 @@ const Home = () => {
                   key={item}
                   direction="row"
                   spacing={1.5}
-                  alignItems="center"
+                  alignItems="flex-start"
                 >
-                  <FaCheckCircle color="#2563eb" />
-                  <Typography color="#374151">{item}</Typography>
+                  <Box sx={{ pt: 0.4, flexShrink: 0 }}>
+                    <FaCheckCircle color="#2563eb" />
+                  </Box>
+                  <Typography color="#374151" fontSize={{ xs: 14, md: 16 }}>
+                    {item}
+                  </Typography>
                 </Stack>
               ))}
             </Stack>
@@ -656,7 +682,7 @@ const Home = () => {
       <Box
         sx={{
           backgroundColor: "#f8fafc",
-          py: { xs: 7, md: 11 },
+          py: { xs: 6, md: 11 },
         }}
       >
         <Container maxWidth="lg">
@@ -689,11 +715,10 @@ const Home = () => {
                       sx={{
                         p: { xs: 3, md: 4 },
                         height: "100%",
-                        minHeight: 255,
+                        minHeight: { xs: "auto", md: 255 },
                         borderRadius: 3,
                         border: "1px solid #e5e7eb",
                         transition: "0.3s",
-
                         "&:hover": {
                           boxShadow: "0 15px 40px rgba(0,0,0,0.08)",
                           borderColor: service.color,
@@ -765,7 +790,7 @@ const Home = () => {
                     WHY CHOOSE US
       ====================================== */}
 
-      <Container maxWidth="lg" sx={{ py: { xs: 7, md: 11 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 11 } }}>
 
         <SectionHeading
           label="WHY AWS FUSION"
@@ -795,12 +820,11 @@ const Home = () => {
                     sx={{
                       p: 3,
                       height: "100%",
-                      minHeight: 230,
+                      minHeight: { xs: "auto", md: 230 },
                       textAlign: "center",
                       border: "1px solid #e5e7eb",
                       borderRadius: 3,
                       transition: "0.3s",
-
                       "&:hover": {
                         boxShadow: 4,
                       },
@@ -856,7 +880,7 @@ const Home = () => {
       <Box
         sx={{
           backgroundColor: "#f8fafc",
-          py: { xs: 7, md: 11 },
+          py: { xs: 6, md: 11 },
         }}
       >
         <Container maxWidth="lg">
@@ -890,10 +914,9 @@ const Home = () => {
                         p: { xs: 3, md: 4 },
                         borderRadius: 3,
                         height: "100%",
-                        minHeight: 270,
+                        minHeight: { xs: "auto", md: 270 },
                         border: "1px solid #e5e7eb",
                         transition: "0.3s",
-
                         "&:hover": {
                           boxShadow: 4,
                         },
@@ -952,11 +975,11 @@ const Home = () => {
                     FINAL CTA
       ====================================== */}
 
-      <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
         <Box
           sx={{
             textAlign: "center",
-            p: { xs: 4, sm: 5, md: 8 },
+            p: { xs: 3, sm: 5, md: 8 },
             borderRadius: { xs: 3, md: 5 },
             background:
               "linear-gradient(120deg, #1e40af, #4338ca)",
@@ -980,7 +1003,7 @@ const Home = () => {
             sx={{
               fontWeight: 900,
               mb: 2,
-              fontSize: { xs: 27, sm: 34, md: 43 },
+              fontSize: { xs: 25, sm: 34, md: 43 },
               position: "relative",
             }}
           >
@@ -1014,12 +1037,10 @@ const Home = () => {
               fontSize: 16,
               fontWeight: 800,
               textTransform: "none",
-
               "&:hover": {
                 backgroundColor: "#dbeafe",
                 transform: "translateY(-3px)",
               },
-
               transition: "0.3s",
             }}
           >
@@ -1035,7 +1056,7 @@ const Home = () => {
       <Box
         id="faq"
         sx={{
-          py: { xs: 8, md: 12 },
+          py: { xs: 6, md: 12 },
           background:
             "linear-gradient(120deg, #0f172a, #172554)",
           position: "relative",
@@ -1052,7 +1073,7 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <Box textAlign="center" mb={{ xs: 5, md: 7 }}>
+            <Box textAlign="center" mb={{ xs: 4, md: 7 }}>
 
               <Typography
                 sx={{
@@ -1071,7 +1092,7 @@ const Home = () => {
                 sx={{
                   color: "#ffffff",
                   fontWeight: 900,
-                  fontSize: { xs: 28, sm: 34, md: 43 },
+                  fontSize: { xs: 26, sm: 34, md: 43 },
                   mb: 2,
                 }}
               >
@@ -1127,7 +1148,6 @@ const Home = () => {
                     borderRadius: 3,
                     overflow: "hidden",
                     transition: "0.3s",
-
                     "&:hover": {
                       borderColor: "#60a5fa",
                       boxShadow:
@@ -1162,7 +1182,7 @@ const Home = () => {
                       component="span"
                       sx={{
                         color: "#ffffff",
-                        fontSize: { xs: 14, sm: 16, md: 18 },
+                        fontSize: { xs: 13, sm: 16, md: 18 },
                         fontWeight: 700,
                         lineHeight: 1.6,
                       }}
@@ -1175,6 +1195,7 @@ const Home = () => {
                         minWidth: 35,
                         height: 35,
                         borderRadius: "50%",
+                        flexShrink: 0,
                         backgroundColor:
                           openFAQ === index
                             ? "#2563eb"
@@ -1285,13 +1306,11 @@ const Home = () => {
                   textTransform: "none",
                   background:
                     "linear-gradient(90deg, #2563eb, #7c3aed)",
-
                   "&:hover": {
                     background:
                       "linear-gradient(90deg, #1d4ed8, #6d28d9)",
                     transform: "translateY(-3px)",
                   },
-
                   transition: "0.3s",
                 }}
               >

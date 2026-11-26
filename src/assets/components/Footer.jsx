@@ -1,4 +1,6 @@
+
 import { motion } from "framer-motion";
+
 import {
   FaLinkedin,
   FaGithub,
@@ -15,7 +17,6 @@ import {
   TextField,
   Button,
   Stack,
-  Divider,
 } from "@mui/material";
 
 import {
@@ -31,28 +32,28 @@ function Footer() {
     {
       title: "Services",
       links: [
-        { name: "AWS Cloud Solutions", path: "/services" },
-        { name: "Linux Administration", path: "/services" },
-        { name: "Cloud Security", path: "/services" },
-        { name: "DevOps Consulting", path: "/services" },
+        "AWS Cloud Solutions",
+        "Linux Administration",
+        "Cloud Security",
+        "DevOps Consulting",
       ],
     },
     {
       title: "Training",
       links: [
-        { name: "AWS Certification", path: "/services" },
-        { name: "Linux Professional", path: "/services" },
-        { name: "Corporate Training", path: "/services" },
-        { name: "Workshops", path: "/services" },
+        "AWS Certification",
+        "Linux Professional",
+        "Corporate Training",
+        "Workshops",
       ],
     },
     {
       title: "Company",
       links: [
-        { name: "About Us", path: "/about" },
-        { name: "Our Team", path: "/team" },
-        { name: "Careers", path: "/careers" },
-        { name: "Contact", path: "/contact" },
+        "About Us",
+        "Our Team",
+        "Careers",
+        "Contact",
       ],
     },
   ];
@@ -84,139 +85,185 @@ function Footer() {
     },
   ];
 
+  const getLinkPath = (name) => {
+    const paths = {
+      "About Us": "/about",
+      "Our Team": "/team",
+      Careers: "/careers",
+      Contact: "/contact",
+    };
+
+    return paths[name] || "/services";
+  };
+
   return (
     <Box
       component="footer"
       sx={{
-        background: "#111827",
-        color: "#fff",
-        pt: 7,
+        backgroundColor: "#111827",
+        color: "#ffffff",
+        pt: { xs: 4, sm: 5, md: 7 },
         pb: 2,
+        width: "100%",
+        overflow: "hidden",
       }}
     >
       <Container maxWidth="lg">
 
-        {/* Main Footer */}
-        <Grid container spacing={5}>
+        {/* TOP FOOTER */}
+        <Grid container spacing={{ xs: 3, md: 5 }}>
 
-          {/* Company Information */}
+          {/* COMPANY INFORMATION */}
           <Grid size={{ xs: 12, md: 4 }}>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={2}
+              mb={2}
             >
-              <Stack direction="row" alignItems="center" spacing={2} mb={3}>
-                <Box
-                  component="img"
-                  src="/AWSlogo.jpeg"
-                  alt="AWS Fusion Logo"
-                  sx={{
-                    width: 75,
-                    height: 65,
-                    objectFit: "contain",
-                  }}
-                />
-
-                <Typography variant="h5" fontWeight="bold">
-                  AWS Fusion
-                </Typography>
-              </Stack>
+              <Box
+                component="img"
+                src="/AWSlogo.jpeg"
+                alt="AWS Fusion"
+                sx={{
+                  width: { xs: 55, md: 70 },
+                  height: { xs: 50, md: 60 },
+                  objectFit: "contain",
+                }}
+              />
 
               <Typography
-                sx={{
-                  color: "#9CA3AF",
-                  lineHeight: 1.8,
-                  mb: 3,
-                }}
+                fontWeight="bold"
+                sx={{ fontSize: { xs: 21, md: 25 } }}
               >
-                Empowering businesses and individuals with comprehensive
-                AWS and Linux training solutions.
+                AWS Fusion
               </Typography>
+            </Stack>
 
-              <Stack spacing={2}>
+            <Typography
+              sx={{
+                color: "#9CA3AF",
+                fontSize: { xs: 13, md: 14 },
+                lineHeight: 1.8,
+                mb: 3,
+                maxWidth: 350,
+              }}
+            >
+              Empowering businesses and individuals with comprehensive
+              AWS and Linux training solutions.
+            </Typography>
 
-                <Stack direction="row" spacing={1.5} alignItems="center">
-                  <Email sx={{ color: "#60A5FA" }} />
-                  <Typography color="#9CA3AF">
-                    awsfusion.cloud@gmail.com
-                  </Typography>
-                </Stack>
-
-                <Stack direction="row" spacing={1.5} alignItems="center">
-                  <Phone sx={{ color: "#60A5FA" }} />
-                  <Typography color="#9CA3AF">
-                    +91 7030043927
-                  </Typography>
-                </Stack>
-
-                <Stack direction="row" spacing={1.5} alignItems="center">
-                  <LocationOn sx={{ color: "#60A5FA" }} />
-                  <Typography color="#9CA3AF">
-                    Pune, Maharashtra, India
-                  </Typography>
-                </Stack>
-
+            <Stack spacing={2}>
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Email sx={{ color: "#60A5FA", fontSize: 19 }} />
+                <Typography
+                  sx={{
+                    color: "#9CA3AF",
+                    fontSize: { xs: 12, sm: 14 },
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  awsfusion.cloud@gmail.com
+                </Typography>
               </Stack>
-            </motion.div>
+
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Phone sx={{ color: "#60A5FA", fontSize: 19 }} />
+                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+                  +91 7030043927
+                </Typography>
+              </Stack>
+
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <LocationOn sx={{ color: "#60A5FA", fontSize: 19 }} />
+                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+                  Pune, Maharashtra, India
+                </Typography>
+              </Stack>
+            </Stack>
           </Grid>
 
-          {/* Footer Links */}
-          {footerLinks.map((section, index) => (
-            <Grid size={{ xs: 12, sm: 4, md: 2.66 }} key={section.title}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <Typography variant="h6" fontWeight="bold" mb={3}>
-                  {section.title}
-                </Typography>
+          {/* SERVICES, TRAINING AND COMPANY */}
+          <Grid size={{ xs: 12, md: 8 }}>
+            <Grid container spacing={{ xs: 1, sm: 2, md: 3 }}>
+              {footerLinks.map((section) => (
+                <Grid
+                  key={section.title}
+                  size={{ xs: 4, sm: 4, md: 4 }}
+                >
+                  <Typography
+                    fontWeight="bold"
+                    sx={{
+                      fontSize: { xs: 14, sm: 17, md: 19 },
+                      mb: { xs: 2, md: 3 },
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {section.title}
+                  </Typography>
 
-                <Stack spacing={2}>
-                  {section.links.map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.path}
-                      underline="none"
-                      sx={{
-                        color: "#9CA3AF",
-                        transition: "0.3s",
-                        "&:hover": {
-                          color: "#fff",
-                          pl: 0.5,
-                        },
-                      }}
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                </Stack>
-              </motion.div>
+                  <Stack spacing={{ xs: 1.5, md: 2 }}>
+                    {section.links.map((item) => (
+                      <Link
+                        key={item}
+                        href={getLinkPath(item)}
+                        underline="none"
+                        sx={{
+                          color: "#9CA3AF",
+                          fontSize: {
+                            xs: 10,
+                            sm: 12,
+                            md: 14,
+                          },
+                          lineHeight: 1.6,
+                          overflowWrap: "anywhere",
+                          transition: "0.3s",
+
+                          "&:hover": {
+                            color: "#ffffff",
+                          },
+                        }}
+                      >
+                        {item}
+                      </Link>
+                    ))}
+                  </Stack>
+                </Grid>
+              ))}
             </Grid>
-          ))}
+          </Grid>
 
         </Grid>
 
-        {/* Newsletter */}
+        {/* NEWSLETTER */}
         <Box
           sx={{
             borderTop: "1px solid #374151",
             borderBottom: "1px solid #374151",
-            py: 4,
-            my: 5,
+            my: { xs: 4, md: 5 },
+            py: { xs: 3, md: 4 },
           }}
         >
           <Grid container spacing={3} alignItems="center">
 
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="h5" fontWeight="bold" mb={1}>
+              <Typography
+                fontWeight="bold"
+                sx={{
+                  fontSize: { xs: 20, md: 24 },
+                  mb: 1,
+                }}
+              >
                 Stay Updated
               </Typography>
 
-              <Typography color="#9CA3AF">
+              <Typography
+                sx={{
+                  color: "#9CA3AF",
+                  fontSize: { xs: 13, md: 14 },
+                  lineHeight: 1.7,
+                }}
+              >
                 Subscribe to our newsletter for the latest AWS updates
                 and training opportunities.
               </Typography>
@@ -225,20 +272,28 @@ function Footer() {
             <Grid size={{ xs: 12, md: 6 }}>
               <Stack
                 direction={{ xs: "column", sm: "row" }}
-                spacing={2}
+                spacing={1.5}
+                width="100%"
               >
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Enter your email"
                   type="email"
+                  placeholder="Enter your email"
                   sx={{
                     "& .MuiOutlinedInput-root": {
-                      color: "#fff",
+                      color: "#ffffff",
                       backgroundColor: "#1F2937",
+                      fontSize: 14,
+
                       "& fieldset": {
                         borderColor: "#374151",
                       },
+                    },
+
+                    "& input::placeholder": {
+                      color: "#9CA3AF",
+                      opacity: 1,
                     },
                   }}
                 />
@@ -246,9 +301,19 @@ function Footer() {
                 <Button
                   variant="contained"
                   sx={{
-                    background: "linear-gradient(to right, #2563EB, #7C3AED)",
+                    background:
+                      "linear-gradient(to right, #2563EB, #7C3AED)",
                     px: 3,
+                    py: 1,
                     whiteSpace: "nowrap",
+                    textTransform: "none",
+                    fontWeight: 600,
+                    width: { xs: "100%", sm: "auto" },
+
+                    "&:hover": {
+                      background:
+                        "linear-gradient(to right, #1D4ED8, #6D28D9)",
+                    },
                   }}
                 >
                   Subscribe
@@ -259,81 +324,116 @@ function Footer() {
           </Grid>
         </Box>
 
-        {/* Bottom Footer */}
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          justifyContent="space-between"
-          alignItems="center"
-          spacing={3}
-        >
-          <Typography variant="body2" color="#9CA3AF">
-            © {currentYear} AWS Fusion. All rights reserved.
-          </Typography>
+        {/* BOTTOM FOOTER */}
+       {/* BOTTOM FOOTER */}
+<Box
+  sx={{
+  borderTop: "1px solid #374151",
+  pt: 3,
+  pb: 1,
+  width: "100%",
+  display: "flex",
+  justifyContent: "flex-end",
+  pr: { xs: 0, sm: 1, md: 2 },
+}}
+>
+  <Stack
+    direction="column"
+    spacing={2}
+    alignItems="flex-end"
+   sx={{
+  width: "fit-content",
+  maxWidth: "100%",
+  ml: "auto",
+mr: { xs: -3, sm: -4, md: -5 },}}
+  >
+    {/* COPYRIGHT */}
+    <Typography
+      sx={{
+        color: "#9CA3AF",
+        fontSize: { xs: 11, sm: 13 },
+        textAlign: "right",
+      }}
+    >
+      © {currentYear} AWS Fusion. All rights reserved.
+    </Typography>
 
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={3}
-            alignItems="center"
+    {/* SOCIAL ICONS */}
+    <Stack
+      direction="row"
+      spacing={2.5}
+      justifyContent="flex-end"
+      alignItems="center"
+      sx={{ width: "100%" }}
+    >
+      {socialLinks.map((social) => {
+        const Icon = social.icon;
+
+        return (
+          <motion.a
+            key={social.name}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.name}
+            title={social.name}
+            whileHover={{ scale: 1.2, y: -3 }}
+            whileTap={{ scale: 0.9 }}
+            style={{
+              color: "#9CA3AF",
+              fontSize: "22px",
+              display: "flex",
+              alignItems: "center",
+              textDecoration: "none",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = social.color;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = "#9CA3AF";
+            }}
           >
+            <Icon />
+          </motion.a>
+        );
+      })}
+    </Stack>
 
-            {/* Social Icons */}
-            <Stack direction="row" spacing={2.5}>
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
+    {/* PRIVACY AND TERMS */}
+    <Stack
+      direction="row"
+      spacing={1.5}
+      justifyContent="flex-end"
+      alignItems="center"
+    >
+      <Link
+        href="#"
+        underline="none"
+        sx={{
+          color: "#9CA3AF",
+          fontSize: { xs: 11, sm: 13 },
+          "&:hover": { color: "#ffffff" },
+        }}
+      >
+        Privacy Policy
+      </Link>
 
-                return (
-                  <motion.a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    title={social.name}
-                    whileHover={{ scale: 1.2, y: -3 }}
-                    whileTap={{ scale: 0.9 }}
-                    style={{
-                      color: "#9CA3AF",
-                      fontSize: "22px",
-                      display: "flex",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.color = social.color;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = "#9CA3AF";
-                    }}
-                  >
-                    <Icon />
-                  </motion.a>
-                );
-              })}
-            </Stack>
+      <Typography sx={{ color: "#6B7280" }}>|</Typography>
 
-            {/* Legal Links */}
-            <Stack direction="row" spacing={1.5}>
-              <Link
-                href="#"
-                underline="none"
-                color="#9CA3AF"
-                sx={{ "&:hover": { color: "#fff" } }}
-              >
-                Privacy Policy
-              </Link>
-
-              <Typography color="#6B7280">|</Typography>
-
-              <Link
-                href="#"
-                underline="none"
-                color="#9CA3AF"
-                sx={{ "&:hover": { color: "#fff" } }}
-              >
-                Terms of Service
-              </Link>
-            </Stack>
-
-          </Stack>
-        </Stack>
+      <Link
+        href="#"
+        underline="none"
+        sx={{
+          color: "#9CA3AF",
+          fontSize: { xs: 11, sm: 13 },
+          "&:hover": { color: "#ffffff" },
+        }}
+      >
+        Terms of Service
+      </Link>
+    </Stack>
+  </Stack>
+</Box>
 
       </Container>
     </Box>

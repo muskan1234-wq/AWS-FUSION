@@ -149,6 +149,7 @@ const Services = () => {
                 fontWeight: 800,
                 color: "#111827",
                 mb: 3,
+                mt:6,
                 fontSize: { xs: "30px", md: "45px" },
               }}
             >

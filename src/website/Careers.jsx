@@ -79,6 +79,7 @@ function Careers() {
                 bgcolor: "rgba(255,255,255,0.15)",
                 color: "white",
                 mb: 3,
+                mt:6,
                 fontWeight: 600,
               }}
             />

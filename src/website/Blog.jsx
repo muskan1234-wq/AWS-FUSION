@@ -126,6 +126,7 @@ function Blog() {
                 color: "white",
                 fontWeight: 700,
                 mb: 3,
+                mt:6,
               }}
             />
 

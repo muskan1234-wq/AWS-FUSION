@@ -126,6 +126,7 @@ const About = () => {
                 color: "#111827",
                 mb: 3,
                 fontSize: { xs: "30px", md: "45px" },
+                mt:6,
               }}
             >
               About AWS Fusion

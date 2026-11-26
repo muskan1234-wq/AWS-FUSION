@@ -10,7 +10,7 @@ import Team from "./website/OurTeam";
 import Careers from "./website/Careers";
 import Blog from "./website/Blog";
 import Contact from "./website/ContactUs";
-
+import SocialIcons from "./assets/components/SocialIcons";
 import "./App.css";
 
 function App() {
@@ -29,6 +29,7 @@ function App() {
       </Routes>
 
       <Footer />
+      <SocialIcons />
     </BrowserRouter>
   );
 }

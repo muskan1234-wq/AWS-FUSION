@@ -116,6 +116,7 @@ const Team = () => {
                 fontWeight: 700,
                 letterSpacing: 2,
                 mb: 2,
+                mt:6,
               }}
             >
               THE PEOPLE BEHIND AWS FUSION
@@ -127,6 +128,7 @@ const Team = () => {
                 fontSize: { xs: 38, md: 55 },
                 fontWeight: 800,
                 mb: 3,
+                mt:6,
               }}
             >
               Meet Our Team
