@@ -153,6 +153,7 @@ function Contact() {
                 fontWeight: 800,
                 color: "#111827",
                 mb: 2,
+                mt:5,
               }}
             >
               Get in Touch
@@ -175,6 +176,8 @@ function Contact() {
                 color: "#64748b",
                 maxWidth: 750,
                 mx: "auto",
+                mt:5,
+                mb:5,
                 lineHeight: 1.7,
               }}
             >

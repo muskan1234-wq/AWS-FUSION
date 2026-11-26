@@ -159,7 +159,16 @@ function Blog() {
 
       {/* INTRODUCTION */}
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
-        <Box textAlign="center" maxWidth="750px" mx="auto">
+       <Box
+         sx={{
+           textAlign: "center",
+           width: "100%",
+           mb: 8,
+           display: "flex",
+           flexDirection: "column",
+           alignItems: "center",
+         }}
+       >
           <Typography
             variant="h3"
             sx={{

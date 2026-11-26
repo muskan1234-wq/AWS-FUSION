@@ -204,7 +204,16 @@ function Careers() {
       {/* WHY JOIN US */}
       <Box sx={{ bgcolor: "white", py: { xs: 7, md: 9 } }}>
         <Container maxWidth="lg">
-          <Box textAlign="center" mb={6}>
+          <Box
+            sx={{
+              textAlign: "center",
+              width: "100%",
+              mb: 8,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
             <Typography
               variant="h3"
               sx={{
@@ -296,7 +305,16 @@ function Careers() {
         maxWidth="lg"
         sx={{ py: { xs: 7, md: 10 } }}
       >
-        <Box textAlign="center" mb={6}>
+        <Box
+          sx={{
+            textAlign: "center",
+            width: "100%",
+            mb: 8,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
           <Typography
             variant="h3"
             sx={{

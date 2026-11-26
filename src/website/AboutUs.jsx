@@ -118,47 +118,31 @@ const About = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <Box textAlign="center" mb={8}>
-            <Typography
-              variant="h3"
-              sx={{
-                fontWeight: 800,
-                color: "#111827",
-                mb: 3,
-                fontSize: { xs: "30px", md: "45px" },
-                mt:6,
-              }}
-            >
-              About AWS Fusion
-            </Typography>
-
-            <Box
-              sx={{
-                width: 100,
-                height: 4,
-                mx: "auto",
-                mb: 4,
-                borderRadius: 5,
-                background:
-                  "linear-gradient(to right, #3b82f6, #9333ea)",
-              }}
-            />
-
-            <Typography
-              sx={{
-                fontSize: { xs: "16px", md: "20px" },
-                color: "#4b5563",
-                maxWidth: 850,
-                mx: "auto",
-                lineHeight: 1.8,
-              }}
-            >
-              AWS Fusion is a leading training and consulting company
-              specializing in Cloud Computing, AWS Solutions, and Linux
-              system administration. Our mission is to empower businesses
-              and individuals with the skills to thrive in the digital era.
-            </Typography>
-          </Box>
+          <Box
+  sx={{
+    textAlign: "center",
+    width: "100%",
+    mb: 8,
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+  }}
+>
+  <Typography
+    variant="h3"
+    sx={{
+      fontWeight: 800,
+      color: "#111827",
+      mb: 3,
+      fontSize: { xs: "30px", md: "45px" },
+      mt: 6,
+      textAlign: "center",
+      width: "100%",
+    }}
+  >
+    About AWS Fusion
+  </Typography>
+</Box>
         </motion.div>
 
         {/* Skills and Journey Section */}

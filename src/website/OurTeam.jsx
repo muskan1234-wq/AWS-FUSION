@@ -234,7 +234,16 @@ const Team = () => {
       <Box sx={{ backgroundColor: "#f8fafc", py: { xs: 7, md: 11 } }}>
         <Container maxWidth="lg">
 
-          <Box textAlign="center" mb={7}>
+         <Box
+           sx={{
+             textAlign: "center",
+             width: "100%",
+             mb: 8,
+             display: "flex",
+             flexDirection: "column",
+             alignItems: "center",
+           }}
+         >
             <Typography
               sx={{
                 color: "#2563eb",
@@ -373,7 +382,16 @@ const Team = () => {
       {/* OUR CULTURE SECTION */}
 
       <Container maxWidth="lg" sx={{ py: { xs: 7, md: 11 } }}>
-        <Box textAlign="center" mb={7}>
+        <Box
+          sx={{
+            textAlign: "center",
+            width: "100%",
+            mb: 8,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
           <Typography
             sx={{
               color: "#2563eb",

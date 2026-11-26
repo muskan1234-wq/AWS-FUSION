@@ -11,13 +11,15 @@ import Careers from "./website/Careers";
 import Blog from "./website/Blog";
 import Contact from "./website/ContactUs";
 import SocialIcons from "./assets/components/SocialIcons";
+import ScrollToTop from "./assets/components/ScrollToTop";
 import "./App.css";
+
 
 function App() {
   return (
     <BrowserRouter>
       <Navbar />
-
+ <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

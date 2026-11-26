@@ -142,7 +142,16 @@ const Services = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <Box textAlign="center" mb={8}>
+          <Box
+            sx={{
+              textAlign: "center",
+              width: "100%",
+              mb: 8,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
             <Typography
               variant="h3"
               sx={{
