@@ -1,4 +1,3 @@
-
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
@@ -8,7 +7,6 @@ import {
   Typography,
   Grid,
   Paper,
-  Stack,
   Button,
 } from "@mui/material";
 
@@ -134,7 +132,6 @@ const Services = () => {
       }}
     >
       <Container maxWidth="lg">
-
         {/* Heading Section */}
 
         <motion.div
@@ -158,7 +155,7 @@ const Services = () => {
                 fontWeight: 800,
                 color: "#111827",
                 mb: 3,
-                mt:6,
+                mt: 6,
                 fontSize: { xs: "30px", md: "45px" },
               }}
             >
@@ -214,19 +211,22 @@ const Services = () => {
                     scale: 1.02,
                     y: -5,
                   }}
-                  style={{ height: "100%" }}
+                  style={{
+                    width: "100%",
+                    minWidth: 0,
+                  }}
                 >
                   <Paper
                     elevation={0}
                     sx={{
                       height: "100%",
-                      minHeight: 430,
-                      p: { xs: 3, md: 4 },
+                      minHeight: { xs: 430, md: 430 },
+                      p: { xs: 3, md: 3 },
                       borderRadius: 4,
                       background: service.lightColor,
                       border: "1px solid #e5e7eb",
                       position: "relative",
-                      overflow: "hidden",
+                      overflow: "visible",
                       display: "flex",
                       flexDirection: "column",
                       transition: "all 0.3s ease",
@@ -249,6 +249,7 @@ const Services = () => {
                         opacity: 0.04,
                         top: -50,
                         right: -50,
+                        pointerEvents: "none",
                       }}
                     />
 
@@ -310,11 +311,23 @@ const Services = () => {
 
                     {/* Features */}
 
-                    <Stack spacing={1.5} sx={{ mb: 4 }}>
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns: {
+                          xs: "repeat(2, minmax(0, 1fr))",
+                          md: "1fr",
+                        },
+                        gap: { xs: 1.2, md: 0.8 },
+                        mb: 3,
+                        width: "100%",
+                        position: "relative",
+                      }}
+                    >
                       {service.features.map((feature, featureIndex) => (
                         <motion.div
                           key={feature}
-                          initial={{ opacity: 0, x: -20 }}
+                          initial={{ opacity: 0, x: -15 }}
                           animate={isInView ? { opacity: 1, x: 0 } : {}}
                           transition={{
                             duration: 0.5,
@@ -323,16 +336,32 @@ const Services = () => {
                               featureIndex * 0.08 +
                               0.3,
                           }}
+                          style={{
+                            width: "100%",
+                            minWidth: 0,
+                          }}
                         >
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            spacing={1.5}
+                          <Box
+                            sx={{
+                              width: "100%",
+                              minHeight: { xs: 58, md: 34 },
+                              height: "auto",
+                              boxSizing: "border-box",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 0.7,
+                              px: { xs: 1.2, md: 1 },
+                              py: { xs: 1, md: 0.3 },
+                              borderRadius: 2,
+                              background: "#ffffff",
+                              border: "1px solid #e5e7eb",
+                            }}
                           >
                             <Box
                               sx={{
-                                width: 9,
-                                height: 9,
+                                width: 8,
+                                height: 8,
+                                minWidth: 8,
                                 borderRadius: "50%",
                                 background: service.color,
                                 flexShrink: 0,
@@ -342,15 +371,24 @@ const Services = () => {
                             <Typography
                               sx={{
                                 color: "#4b5563",
-                                fontSize: 14,
+                                fontSize: {
+                                  xs: 9.5,
+                                  sm: 10.5,
+                                  md: 11,
+                                },
+                                lineHeight: 1.2,
+                                whiteSpace: "normal",
+                                overflowWrap: "anywhere",
+                                flex: 1,
+                                minWidth: 0,
                               }}
                             >
                               {feature}
                             </Typography>
-                          </Stack>
+                          </Box>
                         </motion.div>
                       ))}
-                    </Stack>
+                    </Box>
 
                     {/* Learn More Button */}
 
@@ -456,7 +494,6 @@ const Services = () => {
             </motion.div>
           </Box>
         </motion.div>
-
       </Container>
     </Box>
   );

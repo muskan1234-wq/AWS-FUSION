@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 
 import {
@@ -170,7 +169,7 @@ function Footer() {
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <Phone sx={{ color: "#60A5FA", fontSize: 19 }} />
                 <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
-                  +91 7030043927
+                  +91 7030043937
                 </Typography>
               </Stack>
 
@@ -218,7 +217,6 @@ function Footer() {
                           lineHeight: 1.6,
                           overflowWrap: "anywhere",
                           transition: "0.3s",
-
                           "&:hover": {
                             color: "#ffffff",
                           },
@@ -240,200 +238,209 @@ function Footer() {
           sx={{
             borderTop: "1px solid #374151",
             borderBottom: "1px solid #374151",
-            my: { xs: 4, md: 5 },
-            py: { xs: 3, md: 4 },
+            my: { xs: 3, md: 4 },
+            py: { xs: 3, md: 3.5 },
+            display: "flex",
+            justifyContent: "center",
+            textAlign: "center",
           }}
         >
-          <Grid container spacing={3} alignItems="center">
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Typography
-                fontWeight="bold"
-                sx={{
-                  fontSize: { xs: 20, md: 24 },
-                  mb: 1,
-                }}
-              >
-                Stay Updated
-              </Typography>
-
-              <Typography
-                sx={{
-                  color: "#9CA3AF",
-                  fontSize: { xs: 13, md: 14 },
-                  lineHeight: 1.7,
-                }}
-              >
-                Subscribe to our newsletter for the latest AWS updates
-                and training opportunities.
-              </Typography>
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Stack
-                direction={{ xs: "column", sm: "row" }}
-                spacing={1.5}
-                width="100%"
-              >
-                <TextField
-                  fullWidth
-                  size="small"
-                  type="email"
-                  placeholder="Enter your email"
-                  sx={{
-                    "& .MuiOutlinedInput-root": {
-                      color: "#ffffff",
-                      backgroundColor: "#1F2937",
-                      fontSize: 14,
-
-                      "& fieldset": {
-                        borderColor: "#374151",
-                      },
-                    },
-
-                    "& input::placeholder": {
-                      color: "#9CA3AF",
-                      opacity: 1,
-                    },
-                  }}
-                />
-
-                <Button
-                  variant="contained"
-                  sx={{
-                    background:
-                      "linear-gradient(to right, #2563EB, #7C3AED)",
-                    px: 3,
-                    py: 1,
-                    whiteSpace: "nowrap",
-                    textTransform: "none",
-                    fontWeight: 600,
-                    width: { xs: "100%", sm: "auto" },
-
-                    "&:hover": {
-                      background:
-                        "linear-gradient(to right, #1D4ED8, #6D28D9)",
-                    },
-                  }}
-                >
-                  Subscribe
-                </Button>
-              </Stack>
-            </Grid>
-
-          </Grid>
-        </Box>
-
-        {/* BOTTOM FOOTER */}
-       {/* BOTTOM FOOTER */}
-<Box
-  sx={{
-  borderTop: "1px solid #374151",
-  pt: 3,
-  pb: 1,
-  width: "100%",
-  display: "flex",
-  justifyContent: "flex-end",
-  pr: { xs: 0, sm: 1, md: 2 },
-}}
->
-  <Stack
-    direction="column"
-    spacing={2}
-    alignItems="flex-end"
-   sx={{
-  width: "fit-content",
-  maxWidth: "100%",
-  ml: "auto",
-mr: { xs: -3, sm: -4, md: -5 },}}
-  >
-    {/* COPYRIGHT */}
-    <Typography
-      sx={{
-        color: "#9CA3AF",
-        fontSize: { xs: 11, sm: 13 },
-        textAlign: "right",
-      }}
-    >
-      © {currentYear} AWS Fusion. All rights reserved.
-    </Typography>
-
-    {/* SOCIAL ICONS */}
-    <Stack
-      direction="row"
-      spacing={2.5}
-      justifyContent="flex-end"
-      alignItems="center"
-      sx={{ width: "100%" }}
-    >
-      {socialLinks.map((social) => {
-        const Icon = social.icon;
-
-        return (
-          <motion.a
-            key={social.name}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.name}
-            title={social.name}
-            whileHover={{ scale: 1.2, y: -3 }}
-            whileTap={{ scale: 0.9 }}
-            style={{
-              color: "#9CA3AF",
-              fontSize: "22px",
-              display: "flex",
-              alignItems: "center",
-              textDecoration: "none",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = social.color;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "#9CA3AF";
+          <Box
+            sx={{
+              width: "100%",
+              maxWidth: 650,
+              mx: "auto",
             }}
           >
-            <Icon />
-          </motion.a>
-        );
-      })}
-    </Stack>
+            <Typography
+              fontWeight="bold"
+              sx={{
+                fontSize: { xs: 20, md: 24 },
+                mb: 1,
+              }}
+            >
+              Stay Updated
+            </Typography>
 
-    {/* PRIVACY AND TERMS */}
-    <Stack
-      direction="row"
-      spacing={1.5}
-      justifyContent="flex-end"
-      alignItems="center"
-    >
-      <Link
-        href="#"
-        underline="none"
-        sx={{
-          color: "#9CA3AF",
-          fontSize: { xs: 11, sm: 13 },
-          "&:hover": { color: "#ffffff" },
-        }}
-      >
-        Privacy Policy
-      </Link>
+            <Typography
+              sx={{
+                color: "#9CA3AF",
+                fontSize: { xs: 13, md: 14 },
+                lineHeight: 1.7,
+                mb: 2.5,
+                px: { xs: 1, sm: 2 },
+              }}
+            >
+              Subscribe to our newsletter for the latest AWS updates
+              and training opportunities.
+            </Typography>
 
-      <Typography sx={{ color: "#6B7280" }}>|</Typography>
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1.5}
+              sx={{
+                width: "100%",
+                maxWidth: 520,
+                mx: "auto",
+              }}
+            >
+              <TextField
+                fullWidth
+                size="small"
+                type="email"
+                placeholder="Enter your email"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    color: "#ffffff",
+                    backgroundColor: "#1F2937",
+                    fontSize: 14,
+                    "& fieldset": {
+                      borderColor: "#374151",
+                    },
+                    "&:hover fieldset": {
+                      borderColor: "#60A5FA",
+                    },
+                  },
+                  "& input::placeholder": {
+                    color: "#9CA3AF",
+                    opacity: 1,
+                  },
+                }}
+              />
 
-      <Link
-        href="#"
-        underline="none"
-        sx={{
-          color: "#9CA3AF",
-          fontSize: { xs: 11, sm: 13 },
-          "&:hover": { color: "#ffffff" },
-        }}
-      >
-        Terms of Service
-      </Link>
-    </Stack>
-  </Stack>
-</Box>
+              <Button
+                variant="contained"
+                sx={{
+                  background:
+                    "linear-gradient(to right, #2563EB, #7C3AED)",
+                  px: 3,
+                  py: 1,
+                  whiteSpace: "nowrap",
+                  textTransform: "none",
+                  fontWeight: 600,
+                  width: { xs: "100%", sm: "auto" },
+                  "&:hover": {
+                    background:
+                      "linear-gradient(to right, #1D4ED8, #6D28D9)",
+                  },
+                }}
+              >
+                Subscribe
+              </Button>
+            </Stack>
+          </Box>
+        </Box>
+
+        {/* BOTTOM FOOTER - CENTERED */}
+        <Box
+          sx={{
+            borderTop: "1px solid #374151",
+            pt: { xs: 2.5, md: 3 },
+            pb: 1,
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            gap: 2,
+          }}
+        >
+
+          {/* COPYRIGHT */}
+          <Typography
+            sx={{
+              color: "#9CA3AF",
+              fontSize: { xs: 11, sm: 13 },
+              textAlign: "center",
+            }}
+          >
+            © {currentYear} AWS Fusion. All rights reserved.
+          </Typography>
+
+          {/* SOCIAL ICONS */}
+          <Stack
+            direction="row"
+            spacing={{ xs: 2.5, sm: 3 }}
+            justifyContent="center"
+            alignItems="center"
+          >
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+
+              return (
+                <motion.a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  whileHover={{ scale: 1.2, y: -3 }}
+                  whileTap={{ scale: 0.9 }}
+                  style={{
+                    color: "#9CA3AF",
+                    fontSize: "22px",
+                    display: "flex",
+                    alignItems: "center",
+                    textDecoration: "none",
+                    transition: "color 0.3s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = social.color;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = "#9CA3AF";
+                  }}
+                >
+                  <Icon />
+                </motion.a>
+              );
+            })}
+          </Stack>
+
+          {/* PRIVACY AND TERMS */}
+          <Stack
+            direction="row"
+            spacing={{ xs: 1, sm: 2 }}
+            justifyContent="center"
+            alignItems="center"
+            flexWrap="wrap"
+          >
+            <Link
+              href="#"
+              underline="none"
+              sx={{
+                color: "#9CA3AF",
+                fontSize: { xs: 11, sm: 13 },
+                "&:hover": {
+                  color: "#ffffff",
+                },
+              }}
+            >
+              Privacy Policy
+            </Link>
+
+            <Typography sx={{ color: "#6B7280" }}>
+              |
+            </Typography>
+
+            <Link
+              href="#"
+              underline="none"
+              sx={{
+                color: "#9CA3AF",
+                fontSize: { xs: 11, sm: 13 },
+                "&:hover": {
+                  color: "#ffffff",
+                },
+              }}
+            >
+              Terms of Service
+            </Link>
+          </Stack>
+
+        </Box>
 
       </Container>
     </Box>

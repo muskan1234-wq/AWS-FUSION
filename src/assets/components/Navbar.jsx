@@ -9,8 +9,16 @@ function Navbar() {
   };
 
   return (
-    <nav className="navbar">
-
+<nav
+  className="navbar"
+  style={{
+    height: "55px",
+    minHeight: "55px",
+    paddingTop: 0,
+    paddingBottom: 0,
+    boxSizing: "border-box"
+  }}
+>
       {/* LOGO */}
       <Link to="/" className="logo" onClick={closeMenu}>
         <img
@@ -36,7 +44,6 @@ function Navbar() {
         <Link to="/" onClick={closeMenu}>Home</Link>
         <Link to="/about" onClick={closeMenu}>About Us</Link>
         <Link to="/services" onClick={closeMenu}>Services</Link>
-        <Link to="/team" onClick={closeMenu}>Team</Link>
         <Link to="/careers" onClick={closeMenu}>Careers</Link>
         <Link to="/blog" onClick={closeMenu}>Blog</Link>
         <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
