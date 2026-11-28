@@ -28,7 +28,7 @@ import {
   FaCertificate,
   FaLinux,
 } from "react-icons/fa";
-
+import galleryImages from "./galleryData";
 import { FiPlus, FiMinus } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
@@ -985,7 +985,6 @@ const Home = () => {
           </Grid>
         </Container>
       </Box>
-
 {/* Gallery Section */}
 
 <Box
@@ -997,6 +996,7 @@ const Home = () => {
 >
   <Container maxWidth="lg">
 
+    {/* Heading */}
     <Box textAlign="center" mb={5}>
       <Typography
         sx={{
@@ -1019,7 +1019,10 @@ const Home = () => {
           mb: 2,
         }}
       >
-        Explore Our <Box component="span" sx={{ color: "#2563eb" }}>Gallery</Box>
+        Explore Our{" "}
+        <Box component="span" sx={{ color: "#2563eb" }}>
+          Gallery
+        </Box>
       </Typography>
 
       <Typography
@@ -1034,26 +1037,21 @@ const Home = () => {
       </Typography>
     </Box>
 
+    {/* Gallery Images */}
     <Box
       sx={{
         display: "grid",
         gridTemplateColumns: {
-          xs: "1fr 1fr",
+          xs: "repeat(2, 1fr)",
+          sm: "repeat(2, 1fr)",
           md: "repeat(3, 1fr)",
         },
         gap: { xs: 1.5, md: 2.5 },
       }}
     >
-      {[
-        "/gallery/AWSimage.png",
-        "/gallery/AWSimage.png",
-        "/gallery/AWSimage.png",
-        "/gallery/AWSimage.png",
-        "/gallery/AWSimage.png",
-        "/gallery/AWSimage.png",
-      ].map((image, index) => (
+      {galleryImages.slice(0, 3).map((item) => (
         <Box
-          key={index}
+          key={item.id}
           component={motion.div}
           whileHover={{ scale: 1.03 }}
           sx={{
@@ -1065,8 +1063,8 @@ const Home = () => {
         >
           <Box
             component="img"
-            src={image}
-            alt={`AWS Fusion Gallery ${index + 1}`}
+            src={item.image}
+            alt={item.title}
             sx={{
               width: "100%",
               height: "100%",
@@ -1082,6 +1080,7 @@ const Home = () => {
       ))}
     </Box>
 
+    {/* View All Button */}
     <Box textAlign="center" mt={5}>
       <Button
         component={Link}
@@ -1091,8 +1090,8 @@ const Home = () => {
         sx={{
           px: 4,
           py: 1.5,
-          mt:5,
           borderRadius: 3,
+          mt:5,
           textTransform: "none",
           fontWeight: 700,
           background: "linear-gradient(135deg, #2563eb, #7c3aed)",

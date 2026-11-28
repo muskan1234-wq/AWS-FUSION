@@ -18,7 +18,7 @@ import {
   ZoomIn,
   Image as ImageIcon,
 } from "lucide-react";
-
+import galleryImages from "./galleryData";
 const categories = [
   "All",
   "Artificial Intelligence",
@@ -26,79 +26,60 @@ const categories = [
   "Development",
   "Cyber Security",
 ];
-
 const galleryData = [
   {
     id: 1,
-    title: "Artificial Intelligence",
+    title: "AWS Cloud Solutions",
     category: "Artificial Intelligence",
-    description: "Exploring intelligent solutions and AI-powered innovation.",
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000",
+    description: "Exploring intelligent cloud solutions and innovation.",
+    image: "/gallery/AWSimage.png",
     size: "large",
   },
   {
     id: 2,
-    title: "Cloud Infrastructure",
-    category: "Cloud Computing",
-    description: "Building scalable and reliable cloud environments.",
-    image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900",
+    title: "Web Development",
+    category: "Development",
+    description: "Creating modern and responsive web experiences.",
+    image: "/gallery/AWSimage.png",
     size: "normal",
   },
   {
     id: 3,
-    title: "Modern Development",
-    category: "Development",
-    description: "Creating innovative digital experiences.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900",
+    title: "Cyber Security",
+    category: "Cyber Security",
+    description: "Protecting digital systems with modern security.",
+    image: "/gallery/AWSimage.png",
     size: "normal",
   },
   {
     id: 4,
-    title: "Cyber Security",
-    category: "Cyber Security",
-    description: "Protecting digital systems with modern security.",
-    image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900",
+    title: "Our Projects",
+    category: "Cloud Computing",
+    description: "Building innovative technology projects.",
+    image: "/gallery/AWSimage.png",
     size: "normal",
   },
   {
     id: 5,
-    title: "Digital Innovation",
-    category: "Artificial Intelligence",
-    description: "Transforming ideas into intelligent solutions.",
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    title: "Our Team",
+    category: "Development",
+    description: "Working together to create something extraordinary.",
+    image: "/gallery/AWSimage.png",
     size: "normal",
   },
   {
     id: 6,
-    title: "Team Collaboration",
-    category: "Development",
-    description: "Working together to create something extraordinary.",
-    image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900",
+    title: "Technology",
+    category: "Artificial Intelligence",
+    description: "Discovering new possibilities through technology.",
+    image: "/gallery/AWSimage.png",
     size: "large",
   },
   {
-    id: 7,
-    title: "Technology Workspace",
-    category: "Cloud Computing",
-    description: "Where technology meets creativity.",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900",
-    size: "normal",
-  },
-  {
-    id: 8,
-    title: "Future of Technology",
-    category: "Artificial Intelligence",
-    description: "Discovering possibilities through innovation.",
-    image:
-      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900",
-    size: "normal",
+    id: 1,
+    image: "/gallery/AWSimage.png",
+    title: "AWS Cloud Solutions",
+    category: "Cloud",
   },
 ];
 
