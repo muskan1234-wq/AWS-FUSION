@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
 
 import {
   Box,
@@ -984,6 +986,141 @@ const Home = () => {
         </Container>
       </Box>
 
+{/* Gallery Section */}
+
+<Box
+  component="section"
+  sx={{
+    py: { xs: 6, md: 9 },
+    background: "#eff6ff",
+  }}
+>
+  <Container maxWidth="lg">
+
+    <Box textAlign="center" mb={5}>
+      <Typography
+        sx={{
+          color: "#2563eb",
+          fontWeight: 700,
+          fontSize: "14px",
+          letterSpacing: 2,
+          mb: 1,
+        }}
+      >
+        OUR GALLERY
+      </Typography>
+
+      <Typography
+        variant="h3"
+        sx={{
+          fontWeight: 800,
+          color: "#0f172a",
+          fontSize: { xs: "28px", md: "38px" },
+          mb: 2,
+        }}
+      >
+        Explore Our <Box component="span" sx={{ color: "#2563eb" }}>Gallery</Box>
+      </Typography>
+
+      <Typography
+        sx={{
+          color: "#64748b",
+          maxWidth: 600,
+          mx: "auto",
+          fontSize: "15px",
+        }}
+      >
+        Take a look at our work, projects, events and memorable moments.
+      </Typography>
+    </Box>
+
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: {
+          xs: "1fr 1fr",
+          md: "repeat(3, 1fr)",
+        },
+        gap: { xs: 1.5, md: 2.5 },
+      }}
+    >
+      {[
+        "/gallery/AWSimage.png",
+        "/gallery/AWSimage.png",
+        "/gallery/AWSimage.png",
+        "/gallery/AWSimage.png",
+        "/gallery/AWSimage.png",
+        "/gallery/AWSimage.png",
+      ].map((image, index) => (
+        <Box
+          key={index}
+          component={motion.div}
+          whileHover={{ scale: 1.03 }}
+          sx={{
+            height: { xs: 150, sm: 220, md: 250 },
+            overflow: "hidden",
+            borderRadius: 3,
+            boxShadow: "0 8px 25px rgba(15,23,42,0.10)",
+          }}
+        >
+          <Box
+            component="img"
+            src={image}
+            alt={`AWS Fusion Gallery ${index + 1}`}
+            sx={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+              transition: "0.4s",
+              "&:hover": {
+                transform: "scale(1.08)",
+              },
+            }}
+          />
+        </Box>
+      ))}
+    </Box>
+
+    <Box textAlign="center" mt={5}>
+      <Button
+        component={Link}
+        to="/gallery"
+        variant="contained"
+        endIcon={<ArrowUpRight />}
+        sx={{
+          px: 4,
+          py: 1.5,
+          mt:5,
+          borderRadius: 3,
+          textTransform: "none",
+          fontWeight: 700,
+          background: "linear-gradient(135deg, #2563eb, #7c3aed)",
+          "&:hover": {
+            background: "linear-gradient(135deg, #1d4ed8, #6d28d9)",
+          },
+        }}
+      >
+        View All Gallery
+      </Button>
+    </Box>
+
+  </Container>
+</Box>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       {/* FINAL CTA */}
 
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
@@ -993,7 +1130,8 @@ const Home = () => {
             p: { xs: 3, sm: 5, md: 8 },
             borderRadius: { xs: 3, md: 5 },
             background:
-              "linear-gradient(120deg, #1e40af, #4338ca)",
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+          
             color: "#ffffff",
             position: "relative",
             overflow: "hidden",
