@@ -1049,7 +1049,7 @@ const Home = () => {
         gap: { xs: 1.5, md: 2.5 },
       }}
     >
-      {galleryImages.slice(0, 3).map((item) => (
+      {galleryImages.slice(0, 6).map((item) => (
         <Box
           key={item.id}
           component={motion.div}
