@@ -11,6 +11,8 @@ import Team from "./website/OurTeam";
 import Careers from "./website/Careers";
 import Blog from "./website/Blog";
 import Contact from "./website/ContactUs";
+import Gallery from "./website/Gallery";
+
 
 import SocialIcons from "./assets/components/SocialIcons";
 import ScrollToTop from "./assets/components/ScrollToTop";
@@ -35,6 +37,8 @@ function App() {
         <Route path="/blog/:id" element={<BlogDetails />} />
 
         <Route path="/contact" element={<Contact />} />
+        <Route path="/gallery" element={<Gallery />} />
+
       </Routes>
 
       <Footer />

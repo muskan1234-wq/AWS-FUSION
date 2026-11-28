@@ -118,8 +118,9 @@ function Blog() {
         sx={{
           position: "relative",
           overflow: "hidden",
-          background:
-            "linear-gradient(125deg, #030712 0%, #0c2344 50%, #075985 100%)",
+         background:
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+          
           color: "#fff",
           pt: { xs: 13, sm: 15, md: 17 },
           pb: { xs: 10, md: 13 },
@@ -759,7 +760,8 @@ onClick={() => navigate(`/blog/${post.id}`)}
           position: "relative",
           overflow: "hidden",
           background:
-            "linear-gradient(120deg, #030712, #0c2344, #075985)",
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+          
           py: { xs: 8, md: 11 },
           textAlign: "center",
           color: "#fff",
@@ -803,8 +805,9 @@ onClick={() => navigate(`/blog/${post.id}`)}
                 justifyContent: "center",
                 fontSize: 28,
                 color: "#7dd3fc",
-                bgcolor: "rgba(56,189,248,0.13)",
-                border: "1px solid rgba(56,189,248,0.3)",
+ background:
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+                          border: "1px solid rgba(56,189,248,0.3)",
               }}
             >
               <FaRocket />

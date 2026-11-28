@@ -61,8 +61,9 @@ function Careers() {
       {/* HERO SECTION */}
       <Box
         sx={{
-          background: "linear-gradient(135deg, #071b3a, #075985)",
-          color: "white",
+ background:
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+          color: "#ffffff",          color: "white",
           py: { xs: 9, md: 13 },
           textAlign: "center",
         }}
@@ -299,157 +300,14 @@ function Careers() {
         </Container>
       </Box>
 
-      {/* JOB OPENINGS */}
-      <Container
-        id="openings"
-        maxWidth="lg"
-        sx={{ py: { xs: 7, md: 10 } }}
-      >
-        <Box
-          sx={{
-            textAlign: "center",
-            width: "100%",
-            mb: 8,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
-          <Typography
-            variant="h3"
-            sx={{
-              fontWeight: 800,
-              color: "#0f172a",
-              fontSize: { xs: "2rem", md: "2.6rem" },
-            }}
-          >
-            Explore Opportunities
-          </Typography>
-
-          <Typography sx={{ color: "#64748b", mt: 2 }}>
-            Find a role that matches your skills and career interests.
-          </Typography>
-        </Box>
-
-        <Grid container spacing={3}>
-          {opportunities.map((job, index) => (
-            <Grid size={{ xs: 12, md: 4 }} key={index}>
-              <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                style={{ height: "100%" }}
-              >
-                <Paper
-                  elevation={0}
-                  sx={{
-                    p: 3,
-                    height: "100%",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: 3,
-                    display: "flex",
-                    flexDirection: "column",
-                    transition: "0.3s",
-                    "&:hover": {
-                      borderColor: "#0284c7",
-                      boxShadow: "0 15px 35px rgba(2,132,199,0.10)",
-                      transform: "translateY(-5px)",
-                    },
-                  }}
-                >
-                  <Box
-                    sx={{
-                      width: 55,
-                      height: 55,
-                      borderRadius: 2,
-                      bgcolor: "#e0f2fe",
-                      color: "#0284c7",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: 25,
-                      mb: 3,
-                    }}
-                  >
-                    {job.icon}
-                  </Box>
-
-                  <Typography variant="h5" fontWeight={700} mb={2}>
-                    {job.title}
-                  </Typography>
-
-                  <Stack direction="row" spacing={1} mb={2}>
-                    <Chip
-                      label={job.type}
-                      size="small"
-                      color="primary"
-                    />
-                    <Chip label={job.mode} size="small" />
-                  </Stack>
-
-                  <Typography
-                    sx={{
-                      color: "#64748b",
-                      lineHeight: 1.8,
-                      mb: 3,
-                      flexGrow: 1,
-                    }}
-                  >
-                    {job.description}
-                  </Typography>
-
-                  <Stack
-                    direction="row"
-                    spacing={1}
-                    flexWrap="wrap"
-                    useFlexGap
-                    mb={3}
-                  >
-                    {job.skills.map((skill, i) => (
-                      <Chip
-                        key={i}
-                        label={skill}
-                        size="small"
-                        variant="outlined"
-                      />
-                    ))}
-                  </Stack>
-
-                  <Button
-                    fullWidth
-                    variant="contained"
-                    endIcon={<FaArrowRight />}
-                    onClick={() => navigate("/contact")}
-                    sx={{
-                      py: 1.2,
-                      borderRadius: 2,
-                      bgcolor: "#0284c7",
-                      "&:hover": { bgcolor: "#0369a1" },
-                    }}
-                  >
-                    Apply Now
-                  </Button>
-                </Paper>
-              </motion.div>
-            </Grid>
-          ))}
-        </Grid>
-
-        <Typography
-          textAlign="center"
-          sx={{ color: "#64748b", mt: 4, fontSize: 14 }}
-        >
-          Note: These are sample opportunity listings. Update them according
-          to actual vacancies.
-        </Typography>
-      </Container>
+     
 
       {/* FINAL CTA */}
       <Box
         sx={{
-          background: "linear-gradient(135deg, #071b3a, #075985)",
-          py: { xs: 7, md: 9 },
+ background:
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+                    py: { xs: 7, md: 9 },
           color: "white",
           textAlign: "center",
         }}

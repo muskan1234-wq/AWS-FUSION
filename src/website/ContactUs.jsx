@@ -240,89 +240,99 @@ function Contact() {
                 Contact Information
               </Typography>
 
-              {/* Contact Details */}
-              <Stack spacing={2}>
-                {contactInfo.map((info) => {
-                  const Icon = info.icon;
 
-                  return (
-                    <Box
-                      key={info.label}
-                      component={motion.a}
-                      href={info.href}
-                      target={
-                        info.label === "Location" ? "_blank" : undefined
-                      }
-                      rel={
-                        info.label === "Location"
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      whileHover={{ x: 4 }}
-                      sx={{
-                        display: "grid",
-                        gridTemplateColumns: "48px minmax(0, 1fr)",
-                        alignItems: "center",
-                        gap: { xs: 1.5, sm: 2 },
-                        p: { xs: 1.2, sm: 1.5 },
-                        borderRadius: 3,
-                        textDecoration: "none",
-                        color: "inherit",
-                        transition: "background-color 0.3s",
-                        "&:hover": {
-                          backgroundColor: "#f8fafc",
-                        },
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: 48,
-                          height: 48,
-                          borderRadius: 2.5,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          background:
-                            "linear-gradient(to right, #3b82f6, #9333ea)",
-                          color: "#fff",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <Icon />
-                      </Box>
+              
+{/* Contact Details */}
 
-                      <Box sx={{ minWidth: 0 }}>
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            color: "#64748b",
-                            mb: 0.4,
-                            fontSize: "13px",
-                          }}
-                        >
-                          {info.label}
-                        </Typography>
+<Stack
+  spacing={2.5}
+  sx={{
+    width: "100%",
+    alignItems: "stretch",
+    ml: 0,
+    pl: 0,
+  }}
+>
+  {contactInfo.map((info) => {
+    const Icon = info.icon;
 
-                        <Typography
-                          sx={{
-                            fontWeight: 600,
-                            color: "#111827",
-                            fontSize: {
-                              xs: "13px",
-                              sm: "14px",
-                              md: "14px",
-                            },
-                            lineHeight: 1.5,
-                            overflowWrap: "anywhere",
-                          }}
-                        >
-                          {info.value}
-                        </Typography>
-                      </Box>
-                    </Box>
-                  );
-                })}
-              </Stack>
+    return (
+      <Box
+        key={info.label}
+        component={motion.a}
+        href={info.href}
+        target={info.label === "Location" ? "_blank" : undefined}
+        rel="noopener noreferrer"
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-start",
+          width: "100%",
+          gap: { xs: 1.5, sm: 2 },
+          p: 0,
+          m: 0,
+          textDecoration: "none",
+          color: "inherit",
+          textAlign: "left",
+          minWidth: 0,
+        }}
+      >
+        {/* ICON */}
+
+        <Box
+          sx={{
+            width: { xs: 42, sm: 48 },
+            height: { xs: 42, sm: 48 },
+            minWidth: { xs: 42, sm: 48 },
+            borderRadius: 2.5,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "linear-gradient(to right, #3b82f6, #9333ea)",
+            color: "#fff",
+            flexShrink: 0,
+          }}
+        >
+          <Icon />
+        </Box>
+
+        {/* CONTACT TEXT */}
+
+        <Box
+          sx={{
+            minWidth: 0,
+            flex: 1,
+          }}
+        >
+          <Typography
+            sx={{
+              color: "#64748b",
+              fontSize: "13px",
+              textAlign: "left",
+              mb: 0.4,
+            }}
+          >
+            {info.label}
+          </Typography>
+
+          <Typography
+  sx={{
+    fontWeight: 600,
+    color: "#111827",
+    fontSize: { xs: "10px", sm: "14px" },
+    lineHeight: 1.5,
+    whiteSpace: info.label === "Email" ? "nowrap" : "normal",
+    overflow: "visible",
+    textAlign: "left",
+  }}
+>
+  {info.value}
+</Typography>
+        </Box>
+      </Box>
+    );
+  })}
+</Stack>
 
               {/* Social Media */}
               <Box
@@ -475,6 +485,16 @@ function Contact() {
                 </Alert>
               )}
 
+
+
+
+
+
+
+
+
+
+
               {/* Contact Form */}
               <Box component="form" onSubmit={handleSubmit}>
                 <Stack spacing={{ xs: 2, md: 2.2 }}>
@@ -594,7 +614,7 @@ function Contact() {
                       variant="caption"
                       sx={{
                         color: "#64748b",
-                        fontSize: { xs: "11px", sm: "12px" },
+                        fontSize: { xs: "8px", sm: "12px" },
                         textAlign: "center",
                       }}
                     >
@@ -602,152 +622,27 @@ function Contact() {
                       24–48 hours.
                     </Typography>
                   </Stack>
-
-
-
-                  {/* Why Choose AWS Fusion */}
 <Box
+  component="img"
+  src="/aws.png"
+  alt="Contact AWS Fusion"
   sx={{
+    width: "100%",
+    maxWidth: "520px",
+    height: "320px",
+    objectFit: "contain",
+    borderRadius: "14px",
     mt: 2,
-    pt: 2,
-    borderTop: "1px solid #e5e7eb",
+    display: "block",
   }}
->
-  <Typography
-    sx={{
-      fontSize: "15px",
-      fontWeight: 700,
-      color: "#111827",
-      textAlign: "center",
-      mb: 2,
-    }}
-  >
-    Why Choose AWS Fusion?
-  </Typography>
+/>
 
-  <Box
-    sx={{
-      display: "grid",
-      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-      gap: 1.2,
-    }}
-  >
-    {[
-      {
-        icon: "☁️",
-        title: "Industry-Focused",
-        subtitle: "Practical Training",
-      },
-      {
-        icon: "🎯",
-        title: "Hands-on",
-        subtitle: "Learning",
-      },
-      {
-        icon: "🚀",
-        title: "Career",
-        subtitle: "Growth Support",
-      },
-    ].map((item) => (
-      <Box
-        key={item.title}
-        sx={{
-          textAlign: "center",
-          p: { xs: 1, sm: 1.5 },
-          borderRadius: 2.5,
-          backgroundColor: "#f8fafc",
-          border: "1px solid #e2e8f0",
-        }}
-      >
-        <Typography sx={{ fontSize: 23, mb: 0.5 }}>
-          {item.icon}
-        </Typography>
 
-        <Typography
-          sx={{
-            fontSize: { xs: "10px", sm: "12px" },
-            fontWeight: 700,
-            color: "#1e293b",
-          }}
-        >
-          {item.title}
-        </Typography>
 
-        <Typography
-          sx={{
-            fontSize: { xs: "9px", sm: "11px" },
-            color: "#64748b",
-          }}
-        >
-          {item.subtitle}
-        </Typography>
-      </Box>
-    ))}
-  </Box>
-</Box>
-{/* Let's Build Your Future Together */}
-<Box
-  sx={{
-    mt: 2,
-    p: { xs: 2, sm: 2.5 },
-    borderRadius: 3,
-    textAlign: "center",
-    background:
-      "linear-gradient(135deg, #eff6ff 0%, #f3e8ff 100%)",
-    border: "1px solid #e0e7ff",
-  }}
->
-  <Typography
-    sx={{
-      fontSize: 28,
-      mb: 0.5,
-    }}
-  >
-    ☁️
-  </Typography>
 
-  <Typography
-    sx={{
-      fontSize: { xs: "15px", sm: "17px" },
-      fontWeight: 800,
-      color: "#1e293b",
-      mb: 0.8,
-    }}
-  >
-    Let's Build Your Future Together!
-  </Typography>
 
-  <Typography
-    sx={{
-      fontSize: { xs: "12px", sm: "13px" },
-      color: "#64748b",
-      lineHeight: 1.6,
-      mb: 1.5,
-    }}
-  >
-    Take the next step towards your cloud career with AWS Fusion.
-  </Typography>
 
-  <Button
-    component="a"
-    href="/services"
-    variant="contained"
-    size="small"
-    sx={{
-      px: 3,
-      py: 0.8,
-      borderRadius: 2,
-      textTransform: "none",
-      fontWeight: 700,
-      background: "linear-gradient(to right, #2563eb, #9333ea)",
-      "&:hover": {
-        background: "linear-gradient(to right, #1d4ed8, #7e22ce)",
-      },
-    }}
-  >
-    Explore Our Services
-  </Button>
-</Box>
+
                   
                 </Stack>
                 

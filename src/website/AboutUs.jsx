@@ -286,8 +286,9 @@ const About = () => {
                           width: 65,
                           height: 65,
                           borderRadius: "50%",
-                          background:
-                            "linear-gradient(135deg, #3b82f6, #9333ea)",
+                         background:
+            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
+          color: "#ffffff",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
