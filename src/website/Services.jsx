@@ -31,7 +31,7 @@ const services = [
       "SNS & KMS",
     ],
     color: "#ff650c",
-    titleColor: "#2563eb",
+    titleColor: "#0c0c0e",
     background: "#fff2e2",
   },
   {
@@ -144,18 +144,7 @@ export default function Services() {
             mb: { xs: 2, md: 3 },
           }}
         >
-          <Typography
-            component="p"
-            sx={{
-              color: "#2878e7",
-              fontSize: { xs: 13, md: 15 },
-              fontWeight: 800,
-              letterSpacing: 2,
-              mb: 1.5,
-            }}
-          >
-            WHAT WE OFFER
-          </Typography>
+         
 
           <Typography
             component="h2"
@@ -164,26 +153,36 @@ export default function Services() {
               fontSize: { xs: 30, sm: 36, md: 44 },
               fontWeight: 800,
               lineHeight: 1.2,
-              mb: 2,
+              mb: 4,
+              mt:2,
             }}
           >
             Our Services
           </Typography>
 
           <Typography
-            component="p"
-            sx={{
-              color: "#64748b",
-              fontSize: { xs: 14, md: 16 },
-              lineHeight: 1.8,
-              maxWidth: "680px",
-              mx: "auto",
-              fontWeight: 400,
-            }}
-          >
-            Explore our cloud solutions, technical services and
-            professional training programs.
-          </Typography>
+  component="p"
+  sx={{
+    color: "#64748b",
+    fontSize: { xs: 14, md: 16 },
+    lineHeight: 1.8,
+    maxWidth: "680px",
+    mx: "auto",
+    fontWeight: 400,
+    background: "transparent !important",
+    outline: "none !important",
+    boxShadow: "none !important",
+    WebkitTapHighlightColor: "transparent",
+    "&:focus, &:active, &:focus-visible": {
+      background: "transparent !important",
+      outline: "none !important",
+      boxShadow: "none !important",
+    },
+  }}
+>
+  Explore our cloud solutions, technical services and
+  professional training programs.
+</Typography>
         </Box>
 
         {/* SERVICES GRID */}
@@ -265,20 +264,32 @@ export default function Services() {
                   {service.title}
                 </Typography>
 
-                {/* DESCRIPTION */}
+               
+{/* DESCRIPTION */}
 
-                <Typography
-                  component="p"
-                  sx={{
-                    fontSize: { xs: 15, md: 17 },
-                    fontWeight: 400,
-                    color: "#475569",
-                    lineHeight: 1.8,
-                    mb: 3,
-                  }}
-                >
-                  {service.description}
-                </Typography>
+<Typography
+  component="p"
+  sx={{
+    fontSize: { xs: 15, md: 17 },
+    fontWeight: "normal",
+    color: "#000000",
+    lineHeight: 1.8,
+    mb: 3,
+    background: "transparent !important",
+    padding: "0 !important",
+    marginLeft: "0 !important",
+    marginRight: "0 !important",
+    border: "none !important",
+    borderRadius: "0 !important",
+    boxShadow: "none !important",
+    outline: "none !important",
+    display: "block",
+    WebkitTextFillColor: "#475569",
+  }}
+>
+  {service.description}
+</Typography>
+
 
                 {/* FEATURES */}
 
