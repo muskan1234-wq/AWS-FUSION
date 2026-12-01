@@ -126,8 +126,8 @@ function Footer() {
   src="/mainlogo.png"
   alt="AWS Fusion"
   sx={{
-    width: { xs: 110, md: 190 },
-    height: { xs: 75, md: 80 },
+    width: { xs: 150, md: 190 },
+    height: { xs: 80, md: 80 },
     objectFit: "contain",
     display: "block",
     position: "relative",
@@ -137,18 +137,19 @@ function Footer() {
 />
             </Stack>
 
-            <Typography
-              sx={{
-                color: "#555555",
-                fontSize: { xs: 13, md: 14 },
-                lineHeight: 1.8,
-                mb: 3,
-                maxWidth: 350,
-              }}
-            >
-              Empowering businesses and individuals with comprehensive
-              AWS and Linux training solutions.
-            </Typography>
+           <Typography
+  sx={{
+    color: "#555555",
+    fontSize: { xs: 13, md: 14 },
+    lineHeight: 1.8,
+    mb: 3,
+    maxWidth: 350,
+    ml: { xs: -6, md: -7},
+  }}
+>
+  Empowering businesses and individuals with comprehensive
+  AWS and Linux training solutions.
+</Typography>
 
             <Stack spacing={2}>
               <Stack direction="row" spacing={1.5} alignItems="center">
