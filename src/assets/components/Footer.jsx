@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 
 import {
@@ -68,7 +69,7 @@ function Footer() {
       icon: FaGithub,
       href: "https://github.com/omkeo",
       name: "GitHub",
-      color: "#ffffff",
+      color: "#000000",
     },
     {
       icon: FaInstagram,
@@ -99,8 +100,8 @@ function Footer() {
     <Box
       component="footer"
       sx={{
-        backgroundColor: "#111827",
-        color: "#ffffff",
+        backgroundColor: "#ffffff",
+        color: "#000000",
         pt: { xs: 4, sm: 5, md: 7 },
         pb: 2,
         width: "100%",
@@ -120,28 +121,25 @@ function Footer() {
               spacing={2}
               mb={2}
             >
-              <Box
-                component="img"
-                src="/AWSlogo.jpeg"
-                alt="AWS Fusion"
-                sx={{
-                  width: { xs: 55, md: 70 },
-                  height: { xs: 50, md: 60 },
-                  objectFit: "contain",
-                }}
-              />
-
-              <Typography
-                fontWeight="bold"
-                sx={{ fontSize: { xs: 21, md: 25 } }}
-              >
-                AWS Fusion
-              </Typography>
+             <Box
+  component="img"
+  src="/mainlogo.png"
+  alt="AWS Fusion"
+  sx={{
+    width: { xs: 110, md: 190 },
+    height: { xs: 75, md: 80 },
+    objectFit: "contain",
+    display: "block",
+    position: "relative",
+    left: { xs: -15, md: -25 },
+    top: { xs: -10, md: -15 },
+  }}
+/>
             </Stack>
 
             <Typography
               sx={{
-                color: "#9CA3AF",
+                color: "#555555",
                 fontSize: { xs: 13, md: 14 },
                 lineHeight: 1.8,
                 mb: 3,
@@ -154,10 +152,10 @@ function Footer() {
 
             <Stack spacing={2}>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Email sx={{ color: "#60A5FA", fontSize: 19 }} />
+                <Email sx={{ color: "#2563EB", fontSize: 19 }} />
                 <Typography
                   sx={{
-                    color: "#9CA3AF",
+                    color: "#555555",
                     fontSize: { xs: 12, sm: 14 },
                     overflowWrap: "anywhere",
                   }}
@@ -167,15 +165,15 @@ function Footer() {
               </Stack>
 
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Phone sx={{ color: "#60A5FA", fontSize: 19 }} />
-                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+                <Phone sx={{ color: "#2563EB", fontSize: 19 }} />
+                <Typography sx={{ color: "#555555", fontSize: 13 }}>
                   +91 7030043937
                 </Typography>
               </Stack>
 
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <LocationOn sx={{ color: "#60A5FA", fontSize: 19 }} />
-                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+                <LocationOn sx={{ color: "#2563EB", fontSize: 19 }} />
+                <Typography sx={{ color: "#555555", fontSize: 13 }}>
                   Pune, Maharashtra, India
                 </Typography>
               </Stack>
@@ -193,6 +191,7 @@ function Footer() {
                   <Typography
                     fontWeight="bold"
                     sx={{
+                      color: "#000000",
                       fontSize: { xs: 14, sm: 17, md: 19 },
                       mb: { xs: 2, md: 3 },
                       whiteSpace: "nowrap",
@@ -208,7 +207,7 @@ function Footer() {
                         href={getLinkPath(item)}
                         underline="none"
                         sx={{
-                          color: "#9CA3AF",
+                          color: "#555555",
                           fontSize: {
                             xs: 10,
                             sm: 12,
@@ -218,7 +217,7 @@ function Footer() {
                           overflowWrap: "anywhere",
                           transition: "0.3s",
                           "&:hover": {
-                            color: "#ffffff",
+                            color: "#2563EB",
                           },
                         }}
                       >
@@ -236,8 +235,8 @@ function Footer() {
         {/* NEWSLETTER */}
         <Box
           sx={{
-            borderTop: "1px solid #374151",
-            borderBottom: "1px solid #374151",
+            borderTop: "1px solid #E5E5E5",
+            borderBottom: "1px solid #E5E5E5",
             my: { xs: 3, md: 4 },
             py: { xs: 3, md: 3.5 },
             display: "flex",
@@ -255,6 +254,7 @@ function Footer() {
             <Typography
               fontWeight="bold"
               sx={{
+                color: "#000000",
                 fontSize: { xs: 20, md: 24 },
                 mb: 1,
               }}
@@ -264,7 +264,7 @@ function Footer() {
 
             <Typography
               sx={{
-                color: "#9CA3AF",
+                color: "#555555",
                 fontSize: { xs: 13, md: 14 },
                 lineHeight: 1.7,
                 mb: 2.5,
@@ -291,18 +291,18 @@ function Footer() {
                 placeholder="Enter your email"
                 sx={{
                   "& .MuiOutlinedInput-root": {
-                    color: "#ffffff",
-                    backgroundColor: "#1F2937",
+                    color: "#000000",
+                    backgroundColor: "#F5F5F5",
                     fontSize: 14,
                     "& fieldset": {
-                      borderColor: "#374151",
+                      borderColor: "#E5E5E5",
                     },
                     "&:hover fieldset": {
-                      borderColor: "#60A5FA",
+                      borderColor: "#2563EB",
                     },
                   },
                   "& input::placeholder": {
-                    color: "#9CA3AF",
+                    color: "#777777",
                     opacity: 1,
                   },
                 }}
@@ -334,7 +334,7 @@ function Footer() {
         {/* BOTTOM FOOTER - CENTERED */}
         <Box
           sx={{
-            borderTop: "1px solid #374151",
+            borderTop: "1px solid #E5E5E5",
             pt: { xs: 2.5, md: 3 },
             pb: 1,
             width: "100%",
@@ -350,7 +350,7 @@ function Footer() {
           {/* COPYRIGHT */}
           <Typography
             sx={{
-              color: "#9CA3AF",
+              color: "#555555",
               fontSize: { xs: 11, sm: 13 },
               textAlign: "center",
             }}
@@ -379,7 +379,7 @@ function Footer() {
                   whileHover={{ scale: 1.2, y: -3 }}
                   whileTap={{ scale: 0.9 }}
                   style={{
-                    color: "#9CA3AF",
+                    color: "#555555",
                     fontSize: "22px",
                     display: "flex",
                     alignItems: "center",
@@ -390,7 +390,7 @@ function Footer() {
                     e.currentTarget.style.color = social.color;
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.color = "#9CA3AF";
+                    e.currentTarget.style.color = "#555555";
                   }}
                 >
                   <Icon />
@@ -411,17 +411,17 @@ function Footer() {
               href="#"
               underline="none"
               sx={{
-                color: "#9CA3AF",
+                color: "#555555",
                 fontSize: { xs: 11, sm: 13 },
                 "&:hover": {
-                  color: "#ffffff",
+                  color: "#2563EB",
                 },
               }}
             >
               Privacy Policy
             </Link>
 
-            <Typography sx={{ color: "#6B7280" }}>
+            <Typography sx={{ color: "#888888" }}>
               |
             </Typography>
 
@@ -429,10 +429,10 @@ function Footer() {
               href="#"
               underline="none"
               sx={{
-                color: "#9CA3AF",
+                color: "#555555",
                 fontSize: { xs: 11, sm: 13 },
                 "&:hover": {
-                  color: "#ffffff",
+                  color: "#2563EB",
                 },
               }}
             >

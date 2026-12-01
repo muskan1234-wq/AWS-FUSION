@@ -20,15 +20,19 @@ function Navbar() {
   }}
 >
       {/* LOGO */}
-      <Link to="/" className="logo" onClick={closeMenu}>
-        <img
-          src="/AWSlogo.jpeg"
-          alt="AWS Fusion Logo"
-          className="logo-img"
-        />
-        <h2>AWS FUSION</h2>
-      </Link>
-
+     <Link to="/" className="logo" onClick={closeMenu}>
+  <img
+    src="/mainlogo.png"
+    alt="AWS Fusion Logo"
+    className="logo-img"
+    style={{
+      height: "55px",
+      width: "auto",
+      objectFit: "contain",
+      display: "block"
+    }}
+  />
+</Link>
       {/* MOBILE MENU BUTTON */}
       <button
         type="button"
