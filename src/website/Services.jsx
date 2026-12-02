@@ -154,35 +154,14 @@ export default function Services() {
               fontWeight: 800,
               lineHeight: 1.2,
               mb: 4,
-              mt:2,
+              mt:4,
             }}
           >
             Our Services
           </Typography>
 
-          <Typography
-  component="p"
-  sx={{
-    color: "#64748b",
-    fontSize: { xs: 14, md: 16 },
-    lineHeight: 1.8,
-    maxWidth: "680px",
-    mx: "auto",
-    fontWeight: 400,
-    background: "transparent !important",
-    outline: "none !important",
-    boxShadow: "none !important",
-    WebkitTapHighlightColor: "transparent",
-    "&:focus, &:active, &:focus-visible": {
-      background: "transparent !important",
-      outline: "none !important",
-      boxShadow: "none !important",
-    },
-  }}
->
-  Explore our cloud solutions, technical services and
-  professional training programs.
-</Typography>
+         
+
         </Box>
 
         {/* SERVICES GRID */}

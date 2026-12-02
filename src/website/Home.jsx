@@ -601,7 +601,7 @@ const Home = () => {
 >
   <Box
     component="img"
-    src="/aws.png"
+    src="/gallery/imagehome.jpeg"
     alt="AWS Fusion Cloud Technology"
     sx={{
       width: "100%",

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+
 import {
   Box,
   Container,
@@ -19,69 +20,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import galleryImages from "./galleryData";
-const categories = [
-  "All",
-  "Artificial Intelligence",
-  "Cloud Computing",
-  "Development",
-  "Cyber Security",
-];
-const galleryData = [
-  {
-    id: 1,
-    title: "AWS Cloud Solutions",
-    category: "Artificial Intelligence",
-    description: "Exploring intelligent cloud solutions and innovation.",
-    image: "/gallery/AWSimage.png",
-    size: "large",
-  },
-  {
-    id: 2,
-    title: "Web Development",
-    category: "Development",
-    description: "Creating modern and responsive web experiences.",
-    image: "/gallery/AWSimage.png",
-    size: "normal",
-  },
-  {
-    id: 3,
-    title: "Cyber Security",
-    category: "Cyber Security",
-    description: "Protecting digital systems with modern security.",
-    image: "/gallery/AWSimage.png",
-    size: "normal",
-  },
-  {
-    id: 4,
-    title: "Our Projects",
-    category: "Cloud Computing",
-    description: "Building innovative technology projects.",
-    image: "/gallery/AWSimage.png",
-    size: "normal",
-  },
-  {
-    id: 5,
-    title: "Our Team",
-    category: "Development",
-    description: "Working together to create something extraordinary.",
-    image: "/gallery/AWSimage.png",
-    size: "normal",
-  },
-  {
-    id: 6,
-    title: "Technology",
-    category: "Artificial Intelligence",
-    description: "Discovering new possibilities through technology.",
-    image: "/gallery/AWSimage.png",
-    size: "large",
-  },
-  {
-    id: 1,
-    image: "/gallery/AWSimage.png",
-    title: "AWS Cloud Solutions",
-    category: "Cloud",
-  },
-];
+
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -89,14 +28,19 @@ const Gallery = () => {
 
   const filteredImages =
     activeCategory === "All"
-      ? galleryData
-      : galleryData.filter(
+      ? galleryImages
+      : galleryImages.filter(
           (item) => item.category === activeCategory
         );
 
   return (
-    <Box sx={{ bgcolor: "#f4f8ff", minHeight: "100vh", overflow: "hidden" }}>
-
+    <Box
+      sx={{
+        bgcolor: "#f4f8ff",
+        minHeight: "100vh",
+        overflow: "hidden",
+      }}
+    >
       {/* HERO SECTION */}
 
       <Box
@@ -104,13 +48,10 @@ const Gallery = () => {
           position: "relative",
           background:
             "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
-          
           py: { xs: 9, md: 13 },
           overflow: "hidden",
         }}
       >
-        {/* Background Effects */}
-
         <Box
           sx={{
             position: "absolute",
@@ -137,10 +78,11 @@ const Gallery = () => {
           }}
         />
 
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2 }}>
-
+        <Container
+          maxWidth="lg"
+          sx={{ position: "relative", zIndex: 2 }}
+        >
           <Box sx={{ maxWidth: 800 }}>
-
             <Chip
               icon={<Sparkles size={15} color="#60d8ff" />}
               label="EXPLORE OUR WORLD"
@@ -163,12 +105,17 @@ const Gallery = () => {
               sx={{
                 color: "#fff",
                 fontWeight: 800,
-                fontSize: { xs: "39px", sm: "52px", md: "68px" },
+                fontSize: {
+                  xs: "39px",
+                  sm: "52px",
+                  md: "68px",
+                },
                 lineHeight: 1.15,
                 mb: 2.5,
               }}
             >
               Discover Our
+
               <Box
                 component="span"
                 sx={{
@@ -198,9 +145,9 @@ const Gallery = () => {
 
             <Button
               onClick={() =>
-                document.getElementById("gallery-content")?.scrollIntoView({
-                  behavior: "smooth",
-                })
+                document
+                  .getElementById("gallery-content")
+                  ?.scrollIntoView({ behavior: "smooth" })
               }
               endIcon={<ArrowUpRight size={18} />}
               sx={{
@@ -221,7 +168,6 @@ const Gallery = () => {
             >
               Explore Gallery
             </Button>
-
           </Box>
         </Container>
       </Box>
@@ -233,15 +179,20 @@ const Gallery = () => {
         id="gallery-content"
         sx={{ py: { xs: 7, md: 10 } }}
       >
-
-        {/* Section Heading */}
+        {/* SECTION HEADING */}
 
         <Box
           sx={{
             display: "flex",
             justifyContent: "space-between",
-            alignItems: { xs: "flex-start", md: "flex-end" },
-            flexDirection: { xs: "column", md: "row" },
+            alignItems: {
+              xs: "flex-start",
+              md: "flex-end",
+            },
+            flexDirection: {
+              xs: "column",
+              md: "row",
+            },
             gap: 3,
             mb: 5,
           }}
@@ -289,54 +240,14 @@ const Gallery = () => {
             }}
           >
             <ImageIcon size={20} />
+
             <Typography fontWeight={700} fontSize="14px">
               {filteredImages.length} Images
             </Typography>
           </Box>
         </Box>
 
-        {/* FILTER BUTTONS */}
-
-        <Box
-          sx={{
-            display: "flex",
-            gap: 1.3,
-            flexWrap: "wrap",
-            mb: 5,
-          }}
-        >
-          {categories.map((category) => (
-            <Button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              sx={{
-                textTransform: "none",
-                fontWeight: 700,
-                fontSize: "13px",
-                borderRadius: "30px",
-                px: 2.5,
-                py: 1,
-                bgcolor:
-                  activeCategory === category ? "#1556a0" : "#fff",
-                color:
-                  activeCategory === category ? "#fff" : "#526781",
-                border: "1px solid",
-                borderColor:
-                  activeCategory === category ? "#1556a0" : "#dce7f5",
-                boxShadow:
-                  activeCategory === category
-                    ? "0 5px 15px rgba(21,86,160,0.2)"
-                    : "none",
-                "&:hover": {
-                  bgcolor:
-                    activeCategory === category ? "#0d417d" : "#eaf3ff",
-                },
-              }}
-            >
-              {category}
-            </Button>
-          ))}
-        </Box>
+        
 
         {/* IMAGE GRID */}
 
@@ -360,11 +271,18 @@ const Gallery = () => {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.35, delay: index * 0.04 }}
+                transition={{
+                  duration: 0.35,
+                  delay: index * 0.04,
+                }}
                 onClick={() => setSelectedImage(item)}
                 sx={{
                   position: "relative",
-                  height: { xs: 260, sm: 270, md: 290 },
+                  height: {
+                    xs: 260,
+                    sm: 270,
+                    md: 290,
+                  },
                   borderRadius: "17px",
                   overflow: "hidden",
                   cursor: "pointer",
@@ -383,6 +301,10 @@ const Gallery = () => {
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
+                  onError={(e) => {
+                    console.error("Image not found:", item.image);
+                    e.currentTarget.style.display = "none";
+                  }}
                   sx={{
                     width: "100%",
                     height: "100%",
@@ -392,7 +314,7 @@ const Gallery = () => {
                   }}
                 />
 
-                {/* Image Overlay */}
+                {/* IMAGE OVERLAY */}
 
                 <Box
                   className="image-overlay"
@@ -480,12 +402,14 @@ const Gallery = () => {
             p: { xs: 3, md: 5 },
             borderRadius: "22px",
             background:
-            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
-          
+              "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            flexDirection: { xs: "column", md: "row" },
+            flexDirection: {
+              xs: "column",
+              md: "row",
+            },
             gap: 3,
             overflow: "hidden",
           }}
@@ -495,14 +419,22 @@ const Gallery = () => {
               sx={{
                 color: "#fff",
                 fontWeight: 800,
-                fontSize: { xs: "23px", md: "30px" },
+                fontSize: {
+                  xs: "23px",
+                  md: "30px",
+                },
                 mb: 1,
               }}
             >
               Let's Build Something Amazing.
             </Typography>
 
-            <Typography sx={{ color: "#c4d9f5", fontSize: "14px" }}>
+            <Typography
+              sx={{
+                color: "#c4d9f5",
+                fontSize: "14px",
+              }}
+            >
               Have an innovative idea? Let's turn it into reality.
             </Typography>
           </Box>
@@ -527,7 +459,6 @@ const Gallery = () => {
             Contact Us
           </Button>
         </Box>
-
       </Container>
 
       {/* IMAGE PREVIEW DIALOG */}
@@ -547,7 +478,6 @@ const Gallery = () => {
       >
         {selectedImage && (
           <Box sx={{ position: "relative", p: 1.5 }}>
-
             <IconButton
               onClick={() => setSelectedImage(null)}
               sx={{
@@ -562,7 +492,7 @@ const Gallery = () => {
                 },
               }}
             >
-<X />
+              <X />
             </IconButton>
 
             <Box
@@ -599,14 +529,18 @@ const Gallery = () => {
                 {selectedImage.title}
               </Typography>
 
-              <Typography sx={{ color: "#c4d9f5", mt: 1 }}>
+              <Typography
+                sx={{
+                  color: "#c4d9f5",
+                  mt: 1,
+                }}
+              >
                 {selectedImage.description}
               </Typography>
             </Box>
           </Box>
         )}
       </Dialog>
-
     </Box>
   );
 };
