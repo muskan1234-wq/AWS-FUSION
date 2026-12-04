@@ -142,9 +142,9 @@ const Home = () => {
 
   const faqs = [
     {
-      question: "Why choose AWS Fusion for cloud training?",
+      question: "Why choose The Penguin for cloud training?",
       answer:
-        "AWS Fusion focuses on practical learning, real-world projects and industry-oriented technical training to help individuals develop cloud computing skills.",
+        "The Penguin focuses on practical learning, real-world projects and industry-oriented technical training to help individuals develop cloud computing skills.",
     },
     {
       question: "Do you offer official AWS certifications?",
@@ -445,18 +445,22 @@ const Home = () => {
             transition={{ delay: 0.6, duration: 0.8 }}
           >
             <Stack
-              direction="row"
-              spacing={2}
-              justifyContent="center"
-              alignItems="center"
-              sx={{
-                mb: { xs: 4, sm: 5, md: 10, lg: 5 },
-                maxWidth: { lg: "600px" },
-                mx: { lg: "auto" },
-                position: { lg: "relative" },
-                left: { lg: "100px" },
-              }}
-            >
+  direction="row"
+  spacing={2}
+  justifyContent="center"
+  alignItems="center"
+  sx={{
+    mb: { xs: 4, sm: 5, md: 10, lg: 5 },
+    maxWidth: { lg: "600px" },
+    mx: { lg: "auto" },
+    position: "relative",
+    transform: {
+      xs: "translateX(35px)",
+      sm: "none",
+      lg: "translateX(100px)",
+    },
+  }}
+>
               <Button
                 variant="contained"
                 endIcon={<FaArrowRight />}
@@ -587,7 +591,7 @@ const Home = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              {/* TEMPORARY AWS FUSION IMAGE */}
+              {/* TEMPORARY THE PENGUIN IMAGE */}
 
              <Box
   sx={{
@@ -602,7 +606,7 @@ const Home = () => {
   <Box
     component="img"
     src="/gallery/imagehome.jpeg"
-    alt="AWS Fusion Cloud Technology"
+    alt="The Penguin Cloud Technology"
     sx={{
       width: "100%",
       height: { xs: 250, sm: 320, md: 380 },
@@ -623,7 +627,7 @@ const Home = () => {
                 letterSpacing: 2,
               }}
             >
-              ABOUT AWS FUSION
+              ABOUT THE PENGUIN
             </Typography>
 
             <Typography
@@ -647,7 +651,7 @@ const Home = () => {
                 mb: 3,
               }}
             >
-              AWS Fusion is focused on cloud computing, AWS solutions,
+              The Penguin is focused on cloud computing, AWS solutions,
               Linux system administration and professional technical
               training. We aim to help individuals and organizations
               develop practical skills for the digital world.
@@ -813,7 +817,7 @@ const Home = () => {
 
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 11 } }}>
         <SectionHeading
-          label="WHY AWS FUSION"
+          label="WHY THE PENGUIN"
           title="Why Choose Us?"
           description="We focus on practical knowledge, professional guidance and continuous learning."
         />
@@ -892,99 +896,7 @@ const Home = () => {
         </Grid>
       </Container>
 
-      {/* TRAINING PROGRAMS */}
-
-      <Box
-        sx={{
-          backgroundColor: "#f8fafc",
-          py: { xs: 6, md: 11 },
-        }}
-      >
-        <Container maxWidth="lg">
-          <SectionHeading
-            label="LEARN WITH US"
-            title="Our Training Programs"
-            description="Develop in-demand technical skills through our professional training programs."
-          />
-
-          <Grid container spacing={3}>
-            {programs.map((program, index) => {
-              const Icon = program.icon;
-
-              return (
-                <Grid
-                  size={{ xs: 12, md: 4 }}
-                  key={program.title}
-                >
-                  <motion.div
-                    whileHover={{ y: -7 }}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    style={{ height: "100%" }}
-                  >
-                    <Paper
-                      elevation={0}
-                      sx={{
-                        p: { xs: 3, md: 4 },
-                        borderRadius: 3,
-                        height: "100%",
-                        minHeight: { xs: "auto", md: 270 },
-                        border: "1px solid #e5e7eb",
-                        transition: "0.3s",
-                        "&:hover": {
-                          boxShadow: 4,
-                        },
-                      }}
-                    >
-                      <Icon
-                        style={{
-                          fontSize: 45,
-                          color: program.color,
-                          marginBottom: 20,
-                        }}
-                      />
-
-                      <Typography
-                        variant="h5"
-                        fontWeight={800}
-                        mb={2}
-                        color="#111827"
-                        sx={{ fontSize: { xs: 21, md: 23 } }}
-                      >
-                        {program.title}
-                      </Typography>
-
-                      <Typography
-                        color="#64748b"
-                        lineHeight={1.8}
-                        mb={3}
-                        fontSize={14}
-                      >
-                        {program.description}
-                      </Typography>
-
-                      <Button
-                        onClick={() => navigate("/contact")}
-                        endIcon={<FaArrowRight />}
-                        sx={{
-                          color: program.color,
-                          fontWeight: 800,
-                          textTransform: "none",
-                          p: 0,
-                        }}
-                      >
-                        Enquire Now
-                      </Button>
-                    </Paper>
-                  </motion.div>
-                </Grid>
-              );
-            })}
-          </Grid>
-        </Container>
-      </Box>
+     
 {/* Gallery Section */}
 
 <Box
@@ -1169,7 +1081,7 @@ const Home = () => {
             }}
           >
             Take the next step towards building your technical
-            skills and exploring new opportunities with AWS Fusion.
+            skills and exploring new opportunities with The Penguin.
           </Typography>
 
           <Button

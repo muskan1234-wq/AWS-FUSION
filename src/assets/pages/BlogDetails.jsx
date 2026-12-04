@@ -433,7 +433,7 @@ function BlogDetails() {
                   mb: 3,
                 }}
               >
-                Connect with AWS Fusion and take the next step in
+                Connect with The Penguin and take the next step in
                 your cloud computing journey.
               </Typography>
 

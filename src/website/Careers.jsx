@@ -93,7 +93,7 @@ function Careers() {
                 mb: 3,
               }}
             >
-              Build Your Future With AWS Fusion
+              Build Your Future With The Penguin
             </Typography>
 
             <Typography
@@ -108,26 +108,7 @@ function Careers() {
               part of a team that believes in learning, innovation and growth.
             </Typography>
 
-            <Button
-              variant="contained"
-              endIcon={<FaArrowRight />}
-              onClick={() =>
-                document.getElementById("openings")?.scrollIntoView({
-                  behavior: "smooth",
-                })
-              }
-              sx={{
-                bgcolor: "#38bdf8",
-                color: "#082f49",
-                px: 4,
-                py: 1.5,
-                borderRadius: 2,
-                fontWeight: 700,
-                "&:hover": { bgcolor: "#7dd3fc" },
-              }}
-            >
-              Explore Opportunities
-            </Button>
+          
           </motion.div>
         </Container>
       </Box>
@@ -144,7 +125,7 @@ function Careers() {
                 letterSpacing: 1,
               }}
             >
-              CAREER AT AWS FUSION
+              CAREER AT The Penguin
             </Typography>
 
             <Typography
@@ -162,7 +143,7 @@ function Careers() {
             <Typography
               sx={{ color: "#64748b", lineHeight: 1.9, mb: 3 }}
             >
-              At AWS Fusion, we believe that great people create great
+              At The Penguin, we believe that great people create great
               opportunities. We encourage continuous learning, teamwork and
               innovation.
             </Typography>
@@ -223,7 +204,7 @@ function Careers() {
                 fontSize: { xs: "2rem", md: "2.6rem" },
               }}
             >
-              Why Join AWS Fusion?
+              Why Join The Penguin?
             </Typography>
 
             <Typography sx={{ color: "#64748b", mt: 2 }}>
@@ -325,7 +306,7 @@ function Careers() {
           </Typography>
 
           <Typography sx={{ color: "#dbeafe", mb: 4, lineHeight: 1.8 }}>
-            Take the next step towards your career. Connect with AWS Fusion
+            Take the next step towards your career. Connect with The Penguin
             and explore new possibilities.
           </Typography>
 

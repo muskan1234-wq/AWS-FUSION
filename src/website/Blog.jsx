@@ -2353,7 +2353,7 @@ function Blog() {
               >
                 <Chip
                   icon={<FaLightbulb />}
-                  label="AWS FUSION INSIGHTS"
+                  label="THE PENGUIN INSIGHTS"
                   sx={{
                     mb: 3,
                     mt: 2,
@@ -3017,7 +3017,7 @@ onClick={() => navigate(`/blog/${post.id}`)}
                 mb: 4,
               }}
             >
-              Connect with AWS Fusion to explore cloud technologies,
+              Connect with The Penguin to explore cloud technologies,
               training programs and professional learning opportunities.
             </Typography>
 

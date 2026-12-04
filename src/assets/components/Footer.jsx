@@ -124,7 +124,7 @@ function Footer() {
              <Box
   component="img"
   src="/mainlogo.png"
-  alt="AWS Fusion"
+  alt="The Penguin"
   sx={{
     width: { xs: 150, md: 190 },
     height: { xs: 80, md: 80 },
@@ -356,7 +356,7 @@ function Footer() {
               textAlign: "center",
             }}
           >
-            © {currentYear} AWS Fusion. All rights reserved.
+            © {currentYear} The Penguin. All rights reserved.
           </Typography>
 
           {/* SOCIAL ICONS */}

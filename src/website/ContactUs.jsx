@@ -430,7 +430,7 @@ function Contact() {
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="AWS Fusion Location - Pune"
+                    title="The Penguin Location - Pune"
                   />
                 </Box>
 
@@ -625,7 +625,7 @@ function Contact() {
 <Box
   component="img"
   src="/aws.png"
-  alt="Contact AWS Fusion"
+  alt="Contact The Penguin"
   sx={{
     width: "100%",
     maxWidth: "520px",

@@ -139,7 +139,7 @@ const Gallery = () => {
                 maxWidth: 650,
               }}
             >
-              Explore the world of AWS Fusion through technology,
+              Explore the world of The Penguin through technology,
               creativity, innovation and intelligent digital solutions.
             </Typography>
 
@@ -278,11 +278,11 @@ const Gallery = () => {
                 onClick={() => setSelectedImage(item)}
                 sx={{
                   position: "relative",
-                  height: {
-                    xs: 260,
-                    sm: 270,
-                    md: 290,
-                  },
+                 height: {
+  xs: 180,  // Mobile
+  sm: 220,  // Tablet
+  md: 290,  // Desktop - unchanged
+},
                   borderRadius: "17px",
                   overflow: "hidden",
                   cursor: "pointer",

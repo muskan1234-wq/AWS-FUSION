@@ -23,7 +23,7 @@ function Navbar() {
      <Link to="/" className="logo" onClick={closeMenu}>
   <img
     src="/mainlogo.png"
-    alt="AWS Fusion Logo"
+    alt="The Penguin Logo"
     className="logo-img"
     style={{
       height: "55px",

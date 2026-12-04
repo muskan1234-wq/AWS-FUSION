@@ -52,7 +52,7 @@ const About = () => {
   const milestones = [
     {
       month: "April",
-      title: "AWS Fusion Founded",
+      title: "The Penguin Founded",
       description: "Started our journey in cloud education.",
     },
     {
@@ -140,7 +140,7 @@ const About = () => {
       width: "100%",
     }}
   >
-    About AWS Fusion
+    About The Penguin
   </Typography>
 </Box>
         </motion.div>

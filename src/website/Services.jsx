@@ -85,7 +85,7 @@ const services = [
     description:
       "Get practical training and guidance to prepare for AWS and Linux certifications.",
     features: [
-      "AWS Fusion Certificate",
+      "The Penguin Certificate",
       "Workshop Reports",
       "Project Documentation",
       "Hands-on Labs",
