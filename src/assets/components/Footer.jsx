@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 
 import {
@@ -32,7 +31,7 @@ function Footer() {
     {
       title: "Services",
       links: [
-        "AWS Cloud Solutions",
+        "The Penguin Cloud Solutions",
         "Linux Administration",
         "Cloud Security",
         "DevOps Consulting",
@@ -41,7 +40,7 @@ function Footer() {
     {
       title: "Training",
       links: [
-        "AWS Certification",
+        "The Penguin Certification",
         "Linux Professional",
         "Corporate Training",
         "Workshops",
@@ -73,7 +72,7 @@ function Footer() {
     },
     {
       icon: FaInstagram,
-      href: "https://www.instagram.com/awsfusion?bqrl=MTNzN2MzdzJyazR0eA%3D%3D&utm_source=qr",
+      href: "https://www.instagram.com/thepenguin.cloud?lqvp=MTNzN2MzdzJyazR0eA==",
       name: "Instagram",
       color: "#E4405F",
     },
@@ -148,7 +147,7 @@ function Footer() {
   }}
 >
   Empowering businesses and individuals with comprehensive
-  AWS and Linux training solutions.
+  The Penguin and Linux training solutions.
 </Typography>
 
             <Stack spacing={2}>
@@ -161,7 +160,8 @@ function Footer() {
                     overflowWrap: "anywhere",
                   }}
                 >
-                  awsfusion.cloud@gmail.com
+                 thepenguin.cloud@gmail.com
+
                 </Typography>
               </Stack>
 
@@ -233,104 +233,7 @@ function Footer() {
 
         </Grid>
 
-        {/* NEWSLETTER */}
-        <Box
-          sx={{
-            borderTop: "1px solid #E5E5E5",
-            borderBottom: "1px solid #E5E5E5",
-            my: { xs: 3, md: 4 },
-            py: { xs: 3, md: 3.5 },
-            display: "flex",
-            justifyContent: "center",
-            textAlign: "center",
-          }}
-        >
-          <Box
-            sx={{
-              width: "100%",
-              maxWidth: 650,
-              mx: "auto",
-            }}
-          >
-            <Typography
-              fontWeight="bold"
-              sx={{
-                color: "#000000",
-                fontSize: { xs: 20, md: 24 },
-                mb: 1,
-              }}
-            >
-              Stay Updated
-            </Typography>
-
-            <Typography
-              sx={{
-                color: "#555555",
-                fontSize: { xs: 13, md: 14 },
-                lineHeight: 1.7,
-                mb: 2.5,
-                px: { xs: 1, sm: 2 },
-              }}
-            >
-              Subscribe to our newsletter for the latest AWS updates
-              and training opportunities.
-            </Typography>
-
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              spacing={1.5}
-              sx={{
-                width: "100%",
-                maxWidth: 520,
-                mx: "auto",
-              }}
-            >
-              <TextField
-                fullWidth
-                size="small"
-                type="email"
-                placeholder="Enter your email"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    color: "#000000",
-                    backgroundColor: "#F5F5F5",
-                    fontSize: 14,
-                    "& fieldset": {
-                      borderColor: "#E5E5E5",
-                    },
-                    "&:hover fieldset": {
-                      borderColor: "#2563EB",
-                    },
-                  },
-                  "& input::placeholder": {
-                    color: "#777777",
-                    opacity: 1,
-                  },
-                }}
-              />
-
-              <Button
-                variant="contained"
-                sx={{
-                  background:
-                    "linear-gradient(to right, #2563EB, #7C3AED)",
-                  px: 3,
-                  py: 1,
-                  whiteSpace: "nowrap",
-                  textTransform: "none",
-                  fontWeight: 600,
-                  width: { xs: "100%", sm: "auto" },
-                  "&:hover": {
-                    background:
-                      "linear-gradient(to right, #1D4ED8, #6D28D9)",
-                  },
-                }}
-              >
-                Subscribe
-              </Button>
-            </Stack>
-          </Box>
-        </Box>
+      
 
         {/* BOTTOM FOOTER - CENTERED */}
         <Box

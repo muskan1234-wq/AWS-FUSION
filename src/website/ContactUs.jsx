@@ -45,7 +45,6 @@ function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
-  // Form Input Change
   const handleInputChange = (e) => {
     setFormData({
       ...formData,
@@ -53,14 +52,12 @@ function Contact() {
     });
   };
 
-  // Form Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     setIsSubmitting(true);
     setSubmitStatus(null);
 
-    // Demo submission
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
     setSubmitStatus("success");
@@ -77,12 +74,11 @@ function Contact() {
     }, 5000);
   };
 
-  // Contact Information
   const contactInfo = [
     {
       icon: Email,
       label: "Email",
-      value: "awsfusion.cloud@gmail.com",
+      value: "thepenguin.cloud@gmail.com",
       href: "mailto:awsfusion.cloud@gmail.com",
     },
     {
@@ -99,7 +95,6 @@ function Contact() {
     },
   ];
 
-  // Social Media
   const socialLinks = [
     {
       icon: FaLinkedin,
@@ -115,7 +110,7 @@ function Contact() {
     },
     {
       icon: FaInstagram,
-      href: "https://www.instagram.com/awsfusion?bqrl=MTNzN2MzdzJyazR0eA%3D%3D&utm_source=qr",
+      href: "https://www.instagram.com/thepenguin.cloud?lqvp=MTNzN2MzdzJyazR0eA==",
       name: "Instagram",
       color: "#E4405F",
     },
@@ -137,7 +132,14 @@ function Contact() {
         overflow: "hidden",
       }}
     >
-      <Container maxWidth="lg">
+      <Container
+        maxWidth="lg"
+        sx={{
+          px: { xs: 2, sm: 2, md: 3 },
+          boxSizing: "border-box",
+          width: "100%",
+        }}
+      >
         {/* Section Heading */}
         <motion.div
           ref={headingRef}
@@ -202,11 +204,14 @@ function Contact() {
           sx={{
             display: "grid",
             gridTemplateColumns: {
-              xs: "1fr",
+              xs: "minmax(0, 1fr)",
               md: "minmax(0, 1fr) minmax(0, 1fr)",
             },
             gap: { xs: 3, md: 4 },
             alignItems: "stretch",
+            width: "100%",
+            minWidth: 0,
+            boxSizing: "border-box",
           }}
         >
           {/* Contact Information */}
@@ -215,18 +220,18 @@ function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            style={{ height: "100%" }}
+            style={{ height: "100%", minWidth: 0 }}
           >
             <Paper
               elevation={3}
-              sx={{
-                p: { xs: 2.5, sm: 3, md: 3.5 },
-                borderRadius: 4,
-                height: "100%",
-                boxSizing: "border-box",
-                display: "flex",
-                flexDirection: "column",
-              }}
+             sx={{
+  p: { xs: 2.5, sm: 3, md: 3.5 },
+  borderRadius: 4,
+  height: "100%",
+  width: "100%",
+  minWidth: 0,
+  boxSizing: "border-box",
+}}
             >
               <Typography
                 variant="h5"
@@ -240,106 +245,106 @@ function Contact() {
                 Contact Information
               </Typography>
 
+              {/* Contact Details */}
+              <Stack
+                spacing={2.5}
+                sx={{
+                  width: "100%",
+                  alignItems: "stretch",
+                  ml: 0,
+                  pl: 0,
+                  minWidth: 0,
+                }}
+              >
+                {contactInfo.map((info) => {
+                  const Icon = info.icon;
 
-              
-{/* Contact Details */}
+                  return (
+                    <Box
+                      key={info.label}
+                      component={motion.a}
+                      href={info.href}
+                      target={info.label === "Location" ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "flex-start",
+                        width: "100%",
+                        gap: { xs: 1.5, sm: 2 },
+                        p: 0,
+                        m: 0,
+                        textDecoration: "none",
+                        color: "inherit",
+                        textAlign: "left",
+                        minWidth: 0,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: { xs: 42, sm: 48 },
+                          height: { xs: 42, sm: 48 },
+                          minWidth: { xs: 42, sm: 48 },
+                          borderRadius: 2.5,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          background:
+                            "linear-gradient(to right, #3b82f6, #9333ea)",
+                          color: "#fff",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Icon />
+                      </Box>
 
-<Stack
-  spacing={2.5}
-  sx={{
-    width: "100%",
-    alignItems: "stretch",
-    ml: 0,
-    pl: 0,
-  }}
->
-  {contactInfo.map((info) => {
-    const Icon = info.icon;
+                      <Box
+                        sx={{
+                          minWidth: 0,
+                          flex: 1,
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            color: "#64748b",
+                            fontSize: "13px",
+                            textAlign: "left",
+                            mb: 0.4,
+                          }}
+                        >
+                          {info.label}
+                        </Typography>
 
-    return (
-      <Box
-        key={info.label}
-        component={motion.a}
-        href={info.href}
-        target={info.label === "Location" ? "_blank" : undefined}
-        rel="noopener noreferrer"
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-start",
-          width: "100%",
-          gap: { xs: 1.5, sm: 2 },
-          p: 0,
-          m: 0,
-          textDecoration: "none",
-          color: "inherit",
-          textAlign: "left",
-          minWidth: 0,
-        }}
-      >
-        {/* ICON */}
-
-        <Box
-          sx={{
-            width: { xs: 42, sm: 48 },
-            height: { xs: 42, sm: 48 },
-            minWidth: { xs: 42, sm: 48 },
-            borderRadius: 2.5,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "linear-gradient(to right, #3b82f6, #9333ea)",
-            color: "#fff",
-            flexShrink: 0,
-          }}
-        >
-          <Icon />
-        </Box>
-
-        {/* CONTACT TEXT */}
-
-        <Box
-          sx={{
-            minWidth: 0,
-            flex: 1,
-          }}
-        >
-          <Typography
-            sx={{
-              color: "#64748b",
-              fontSize: "13px",
-              textAlign: "left",
-              mb: 0.4,
-            }}
-          >
-            {info.label}
-          </Typography>
-
-          <Typography
+                       <Typography
   sx={{
     fontWeight: 600,
     color: "#111827",
-    fontSize: { xs: "10px", sm: "14px" },
+    fontSize: { xs: "5px", sm: "12px" },
     lineHeight: 1.5,
-    whiteSpace: info.label === "Email" ? "nowrap" : "normal",
-    overflow: "visible",
+    whiteSpace: "nowrap",
     textAlign: "left",
+    display: "block",
+    width: "max-content",
+    maxWidth: "none",
+    whiteSpace: "nowrap",
+letterSpacing: "-0.4px",
   }}
 >
   {info.value}
 </Typography>
-        </Box>
-      </Box>
-    );
-  })}
-</Stack>
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Stack>
 
               {/* Social Media */}
               <Box
                 sx={{
-                  mt: 3,
-                  pt: 3,
-                  borderTop: "1px solid #e5e7eb",
+                  pl: { xs: 0, sm: 8, md: 12 },
+                  width: "100%",
+                  boxSizing: "border-box",
+                  minWidth: 0,
                 }}
               >
                 <Typography
@@ -347,21 +352,24 @@ function Contact() {
                   sx={{
                     fontWeight: 700,
                     mb: 2,
+                    mt: 3,
+                    ml: { xs: -4, sm: -2, md: -16 },
                     color: "#111827",
                   }}
                 >
                   Follow Us
                 </Typography>
 
-              <Stack
-  direction="row"
-  spacing={{ xs: 1.5, sm: 2 }}
-  flexWrap="wrap"
-  useFlexGap
-  sx={{
-    pl: { xs: 5, sm: 10, md: 18 },
-  }}
->
+                <Stack
+                  direction="row"
+                  spacing={{ xs: 1.5, sm: 2 }}
+                  flexWrap="wrap"
+                  useFlexGap
+                  sx={{
+                    pl: { xs: 5, sm: 11, md: 3 },
+                    justifyContent: "flex-start",
+                  }}
+                >
                   {socialLinks.map((social) => {
                     const Icon = social.icon;
 
@@ -398,7 +406,7 @@ function Contact() {
               </Box>
 
               {/* Google Map */}
-              <Box sx={{ mt: 3 }}>
+              <Box sx={{ mt: 3, minWidth: 0 }}>
                 <Typography
                   variant="h6"
                   sx={{
@@ -455,6 +463,7 @@ function Contact() {
             style={{
               height: "fit-content",
               alignSelf: "start",
+              minWidth: 0,
             }}
           >
             <Paper
@@ -463,6 +472,8 @@ function Contact() {
                 p: { xs: 2, sm: 2.5, md: 3 },
                 borderRadius: 4,
                 height: "auto",
+                width: "100%",
+                minWidth: 0,
                 boxSizing: "border-box",
               }}
             >
@@ -484,16 +495,6 @@ function Contact() {
                   Message sent successfully! We'll get back to you soon.
                 </Alert>
               )}
-
-
-
-
-
-
-
-
-
-
 
               {/* Contact Form */}
               <Box component="form" onSubmit={handleSubmit}>
@@ -622,30 +623,22 @@ function Contact() {
                       24–48 hours.
                     </Typography>
                   </Stack>
-<Box
-  component="img"
-  src="/aws.png"
-  alt="Contact The Penguin"
-  sx={{
-    width: "100%",
-    maxWidth: "520px",
-    height: "320px",
-    objectFit: "contain",
-    borderRadius: "14px",
-    mt: 2,
-    display: "block",
-  }}
-/>
 
-
-
-
-
-
-
-                  
+                  <Box
+                    component="img"
+                    src="/contact.png"
+                    alt="Contact The Penguin"
+                    sx={{
+  width: "100%",
+  maxWidth: "520px",
+  height: { xs: "200px", sm: "300px" },
+  objectFit: "contain",
+  borderRadius: "14px",
+  mt: 2,
+  display: "block",
+}}
+                  />
                 </Stack>
-                
               </Box>
             </Paper>
           </motion.div>

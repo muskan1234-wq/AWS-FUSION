@@ -10,7 +10,12 @@ import {
   Stack,
   LinearProgress,
 } from "@mui/material";
-
+import {
+  Handshake,
+  Monitor,
+  Rocket,
+  Users,
+} from "lucide-react";
 import {
   FaAws,
   FaLinux,
@@ -49,33 +54,32 @@ const About = () => {
     },
   ];
 
-  const milestones = [
-    {
-      month: "April",
-      title: "The Penguin Founded",
-      description: "Started our journey in cloud education.",
-    },
-    {
-      month: "May",
-      title: "20+ Students",
-      description: "Reached our first major milestone.",
-    },
-    {
-      month: "June",
-      title: "College / Corporate Training",
-      description: "Expanded to enterprise solutions.",
-    },
-    {
-      month: "July",
-      title: "Great Insight",
-      description: "Started sharing valuable industry insights.",
-    },
-    {
-      month: "August",
-      title: "50+ Graduates",
-      description: "Celebrating continued growth.",
-    },
-  ];
+ const milestones = [
+  {
+    title: "Industry Connections",
+    description:
+      "Building relationships with colleges and technology professionals.",
+    icon: Handshake,
+  },
+  {
+    title: "Practical Tech Labs",
+    description:
+      "Bringing real-world cloud and DevOps experience into learning.",
+    icon: Monitor,
+  },
+  {
+    title: "New Opportunities",
+    description:
+      "Creating pathways for students to explore technology careers.",
+    icon: Rocket,
+  },
+  {
+    title: "Growing Network",
+    description:
+      "Expanding our reach across colleges and learning communities.",
+    icon: Users,
+  },
+];
 
   const stats = [
     {
@@ -260,72 +264,69 @@ const About = () => {
                   fontSize: { xs: "26px", md: "32px" },
                 }}
               >
-                Our Journey 2025
+                The Journey of Innovation & Growth
               </Typography>
 
-              <Stack spacing={3}>
-                {milestones.map((milestone, index) => (
-                  <motion.div
-                    key={milestone.month}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{
-                      duration: 0.6,
-                      delay: 0.5 + index * 0.1,
-                    }}
-                    whileHover={{ scale: 1.02 }}
-                  >
-                    <Stack
-                      direction="row"
-                      alignItems="center"
-                      spacing={2}
-                    >
-                      <Box
-                        sx={{
-                          flexShrink: 0,
-                          width: 65,
-                          height: 65,
-                          borderRadius: "50%",
-                         background:
-            "linear-gradient(115deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%)",
-          color: "#ffffff",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#fff",
-                          fontWeight: 700,
-                          fontSize: 14,
-                        }}
-                      >
-                        {milestone.month}
-                      </Box>
+             <Stack spacing={3}>
+  {milestones.map((milestone, index) => {
+    const Icon = milestone.icon;
 
-                      <Box>
-                        <Typography
-                          sx={{
-                            fontSize: 19,
-                            fontWeight: 700,
-                            color: "#111827",
-                            mb: 0.5,
-                          }}
-                        >
-                          {milestone.title}
-                        </Typography>
+    return (
+      <motion.div
+        key={milestone.title}
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{
+          duration: 0.6,
+          delay: 0.5 + index * 0.1,
+        }}
+        whileHover={{ scale: 1.02 }}
+      >
+        <Stack
+          direction="row"
+          alignItems="center"
+          spacing={2.5}
+        >
+          {/* Blue Circle Icon */}
+          <Box
+            sx={{
+  width: 70,
+  height: 70,
+  minWidth: 70,
+  borderRadius: "50%",
+  bgcolor: "#2454CC",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}}
+          >
+<Icon size={26} color="#FFFFFF" strokeWidth={2} />
+          </Box>
 
-                        <Typography
-                          sx={{
-                            color: "#6b7280",
-                            fontSize: 15,
-                            lineHeight: 1.6,
-                          }}
-                        >
-                          {milestone.description}
-                        </Typography>
-                      </Box>
-                    </Stack>
-                  </motion.div>
-                ))}
-              </Stack>
+          {/* Text Content */}
+          <Stack spacing={1}>
+            <Typography
+              variant="h6"
+              fontWeight={700}
+              color="white"
+            >
+              {milestone.title}
+            </Typography>
+
+            <Typography
+              variant="body1"
+              color="white"
+            >
+              {milestone.description}
+            </Typography>
+          </Stack>
+        </Stack>
+      </motion.div>
+    );
+  })}
+</Stack>
+
+
             </motion.div>
           </Grid>
         </Grid>

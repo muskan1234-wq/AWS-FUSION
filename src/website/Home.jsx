@@ -605,11 +605,11 @@ const Home = () => {
 >
   <Box
     component="img"
-    src="/gallery/imagehome.jpeg"
+    src="/abouthome.png"
     alt="The Penguin Cloud Technology"
     sx={{
       width: "100%",
-      height: { xs: 250, sm: 320, md: 380 },
+      height: { xs: 250, sm: 320, md: 300 },
       objectFit: "cover",
       display: "block",
     }}
@@ -929,6 +929,7 @@ const Home = () => {
           color: "#0f172a",
           fontSize: { xs: "28px", md: "38px" },
           mb: 2,
+          
         }}
       >
         Explore Our{" "}
@@ -943,6 +944,7 @@ const Home = () => {
           maxWidth: 600,
           mx: "auto",
           fontSize: "15px",
+          mb:3,
         }}
       >
         Take a look at our work, projects, events and memorable moments.
@@ -1173,6 +1175,7 @@ const Home = () => {
                   fontSize: { xs: 14, md: 17 },
                   lineHeight: 1.8,
                   px: 1,
+                  mb:3,
                 }}
               >
                 Find answers to common questions about our
@@ -1323,7 +1326,8 @@ const Home = () => {
                 sx={{
                   color: "#64748b",
                   fontSize: { xs: 15, md: 18 },
-                  mb: 3,
+                  mb: 5,
+                  mt:4,
                 }}
               >
                 Still have questions? We're here to help!
